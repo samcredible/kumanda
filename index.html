@@ -74,7 +74,22 @@ main{padding-block:20px 110px}
 #oto p{max-width:34ch;margin:0 auto 10px}
 #msg{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:588px;margin:auto;background:#0b2f36;color:#fff;border-radius:12px;padding:14px 16px;border:1px solid #4d7a80;z-index:3}
 dialog{border:0;border-radius:16px;padding:22px;width:min(340px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
-.iki{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}#giris{width:min(420px,calc(100vw - 24px))}#giris label{display:block;margin:14px 0 6px;font-weight:600}#giris input{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}#girisnot{margin:12px 0;min-height:1.45em;font-size:15px}#girisgonder{background:var(--sun);color:#0e2a30;font-weight:600}#girissil{width:100%;background:none;color:var(--bad)}#ayar{width:min(420px,calc(100vw - 24px))}#ayar .ay{display:grid;grid-template-columns:minmax(0,1fr) 48px 62px 48px;gap:6px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}#ayar .ay b,#ayar .ay small{display:block}#ayar .ay small{color:var(--soft);font-size:13px}#ayar .ay button{min-height:48px;font-size:22px;padding:0}#ayar output{text-align:center;font-weight:600;font-variant-numeric:tabular-nums}#ayarnot{margin:12px 0;font-size:15px}#ayarilk{width:100%;margin-bottom:10px}#ayarkaydet{background:var(--sun);color:#0e2a30;font-weight:600}#ayar button:disabled{opacity:.4}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}#giris{width:min(420px,calc(100vw - 24px))}#giris label{display:block;margin:14px 0 6px;font-weight:600}#giris input{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}#girisnot{margin:12px 0;min-height:1.45em;font-size:15px}#girisgonder{background:var(--sun);color:#0e2a30;font-weight:600}#giris ol{margin:0 0 6px;padding-left:22px}#giris li{margin-bottom:8px}#giris{max-height:calc(100dvh - 40px)}#girissil{width:100%;background:none;color:var(--bad)}#ayar{width:min(420px,calc(100vw - 24px))}#ayar .ay{display:grid;grid-template-columns:minmax(0,1fr) 48px 62px 48px;gap:6px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}#ayar .ay b,#ayar .ay small{display:block}#ayar .ay small{color:var(--soft);font-size:13px}#ayar .ay button{min-height:48px;font-size:22px;padding:0}#ayar output{text-align:center;font-weight:600;font-variant-numeric:tabular-nums}#ayarnot{margin:12px 0;font-size:15px}#ayarilk{width:100%;margin-bottom:10px}#ayarkaydet{background:var(--sun);color:#0e2a30;font-weight:600}#ayar button:disabled{opacity:.4}
+.tanitac{width:100%;margin:4px 0 12px}
+#tanit{width:min(520px,calc(100vw - 20px));max-height:calc(100dvh - 40px - env(safe-area-inset-top));padding:0 18px 18px}
+#tanit header{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:var(--bg);color:var(--ink);padding:14px 0 10px;z-index:2}
+#tanit header button{padding:0 16px}#tanit p{margin:0 0 10px}#tanit div{display:block}
+#tuyari{background:var(--key);border-radius:10px;padding:10px 12px;font-size:15px}
+#tanit .ts{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,52px);gap:6px;align-items:center;padding-block:8px;border-bottom:1px solid var(--line)}
+#tanit .ts b{font-weight:600;overflow-wrap:anywhere}
+#tanit .ts button{position:relative;min-height:52px}
+#tanit .ts button.var{background:var(--top);color:#fff}
+#tanit .ts button.var::after{content:"✓";position:absolute;right:5px;top:1px;font-size:13px;font-weight:700;color:var(--sun)}
+#tad{margin:4px 0 8px;font-size:20px;line-height:1.25}#tnot{font-size:17px;min-height:4.4em}
+#tcubuk{height:8px;border-radius:4px;background:var(--key);overflow:hidden;margin-bottom:14px}
+#tcubuk i{display:block;height:100%;background:var(--sun);transform-origin:left}
+#tdugme button{display:block;width:100%;min-height:54px;margin-bottom:10px;font-weight:600}
+#tdugme .ana{background:var(--sun);color:#0e2a30}#tdugme .sil{background:none;color:var(--bad)}#tdugme button:disabled{opacity:.45}
 dialog::backdrop{background:#0008}
 dialog p{margin:10px 0 18px}
 dialog div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -106,7 +121,8 @@ summary{min-height:48px;padding-block:12px;font-weight:600;cursor:pointer}
 <div class="turn"><button id="prevev" type="button" aria-label="Önceki panjur"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="note">Panjura veya odaya dokun. Kaydır: döner, açı değişir. İki parmak: yakınlaşır.</span><button id="nextev" type="button" aria-label="Sonraki panjur"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div id="pickev" class="pick"></div>
 <div class="all" style="margin-top:12px"><b>Tüm panjurlar</b><div class="keys" id="allkeys"><button type="button" class="tap" data-id="all" data-c="yukarı" aria-label="Hepsi yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="all" data-c="dur" aria-label="Hepsi dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="tap" data-id="all" data-c="aşağı" aria-label="Hepsi aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div>
-<p class="note">Kanal numaraları geçici, kumandayla doğrulanmadı. Taslak: düğmeler sinyal göndermez.</p>
+<button class="tanitac" type="button" data-g="ev">Kumandayı tanıt</button>
+<p class="note">Düğmeler, kumanda tanıtıldıktan sonra çalışır.</p>
 <details id="listev"><summary>Liste görünümü</summary><button id="edit" type="button" aria-pressed="false" style="padding:0 14px">Adları düzenle</button><div id="evlist"><div class="row"><div><b>Ebeveyn odası</b><small id="l-ev0">Kanal 1</small></div><div class="keys"><button type="button" class="tap" data-id="ev0" data-c="yukarı" aria-label="Ebeveyn odası yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ev0" data-c="dur" aria-label="Ebeveyn odası dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="tap" data-id="ev0" data-c="aşağı" aria-label="Ebeveyn odası aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Çocuk odası</b><small id="l-ev1">Kanal 2</small></div><div class="keys"><button type="button" class="tap" data-id="ev1" data-c="yukarı" aria-label="Çocuk odası yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ev1" data-c="dur" aria-label="Çocuk odası dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="tap" data-id="ev1" data-c="aşağı" aria-label="Çocuk odası aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Oda 1</b><small id="l-ev2">Kanal 3</small></div><div class="keys"><button type="button" class="tap" data-id="ev2" data-c="yukarı" aria-label="Oda 1 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ev2" data-c="dur" aria-label="Oda 1 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="tap" data-id="ev2" data-c="aşağı" aria-label="Oda 1 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Mutfak, veranda yanı</b><small id="l-ev3">Kanal 4</small></div><div class="keys"><button type="button" class="tap" data-id="ev3" data-c="yukarı" aria-label="Mutfak, veranda yanı yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ev3" data-c="dur" aria-label="Mutfak, veranda yanı dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="tap" data-id="ev3" data-c="aşağı" aria-label="Mutfak, veranda yanı aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Mutfak, yan cephe</b><small id="l-ev4">Kanal 5</small></div><div class="keys"><button type="button" class="tap" data-id="ev4" data-c="yukarı" aria-label="Mutfak, yan cephe yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ev4" data-c="dur" aria-label="Mutfak, yan cephe dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="tap" data-id="ev4" data-c="aşağı" aria-label="Mutfak, yan cephe aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Misafir odası</b><small id="l-ev5">Kanal 6</small></div><div class="keys"><button type="button" class="tap" data-id="ev5" data-c="yukarı" aria-label="Misafir odası yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ev5" data-c="dur" aria-label="Misafir odası dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="tap" data-id="ev5" data-c="aşağı" aria-label="Misafir odası aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div></div></details>
 </section>
 <section id="ver" role="tabpanel" aria-labelledby="t-ver" hidden>
@@ -118,7 +134,8 @@ summary{min-height:48px;padding-block:12px;font-weight:600;cursor:pointer}
 <div class="turn"><button id="prev" type="button" aria-label="Önceki cam"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="note">Cama dokun. Kaydır: döner, açı değişir. İki parmak: yakınlaşır.</span><button id="next" type="button" aria-label="Sonraki cam"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div id="pick" class="pick"></div>
 <div class="all" style="margin-top:12px"><b>Tüm camlar (kanal 8)</b><div class="keys" id="verkeys"></div></div>
-<p class="note" style="margin-top:10px">Yukarı ve aşağı için 1 saniye basılı tut. Camın altının boş olduğunu gör. Kanal numaraları henüz kumandayla doğrulanmadı. Taslak: düğmeler sinyal göndermez.</p>
+<p class="note" style="margin-top:10px">Yukarı ve aşağı için 1 saniye basılı tut. Camın altının boş olduğunu gör. Düğmeler, kumanda tanıtıldıktan sonra çalışır.</p>
+<button class="tanitac" type="button" data-g="ver">Kumandayı tanıt</button>
 <details><summary>Liste görünümü</summary><button id="edit2" type="button" aria-pressed="false" style="padding:0 14px">Adları düzenle</button><div id="verlist"><div class="row"><div><b>Cam 1</b><small id="l-ver0">Kanal 1</small></div><div class="keys"><button type="button" class="hold" data-id="ver0" data-c="yukarı" aria-label="Cam 1 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ver0" data-c="dur" aria-label="Cam 1 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="hold" data-id="ver0" data-c="aşağı" aria-label="Cam 1 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Cam 2</b><small id="l-ver1">Kanal 2</small></div><div class="keys"><button type="button" class="hold" data-id="ver1" data-c="yukarı" aria-label="Cam 2 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ver1" data-c="dur" aria-label="Cam 2 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="hold" data-id="ver1" data-c="aşağı" aria-label="Cam 2 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Cam 3</b><small id="l-ver2">Kanal 3</small></div><div class="keys"><button type="button" class="hold" data-id="ver2" data-c="yukarı" aria-label="Cam 3 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ver2" data-c="dur" aria-label="Cam 3 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="hold" data-id="ver2" data-c="aşağı" aria-label="Cam 3 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Cam 4</b><small id="l-ver3">Kanal 4</small></div><div class="keys"><button type="button" class="hold" data-id="ver3" data-c="yukarı" aria-label="Cam 4 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ver3" data-c="dur" aria-label="Cam 4 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="hold" data-id="ver3" data-c="aşağı" aria-label="Cam 4 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Cam 5</b><small id="l-ver4">Kanal 5</small></div><div class="keys"><button type="button" class="hold" data-id="ver4" data-c="yukarı" aria-label="Cam 5 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ver4" data-c="dur" aria-label="Cam 5 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="hold" data-id="ver4" data-c="aşağı" aria-label="Cam 5 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Cam 6</b><small id="l-ver5">Kanal 6</small></div><div class="keys"><button type="button" class="hold" data-id="ver5" data-c="yukarı" aria-label="Cam 6 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ver5" data-c="dur" aria-label="Cam 6 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="hold" data-id="ver5" data-c="aşağı" aria-label="Cam 6 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Cam 7</b><small id="l-ver6">Kanal 7</small></div><div class="keys"><button type="button" class="hold" data-id="ver6" data-c="yukarı" aria-label="Cam 7 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ver6" data-c="dur" aria-label="Cam 7 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="hold" data-id="ver6" data-c="aşağı" aria-label="Cam 7 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div></div></details>
 </section>
 <section id="oto" role="tabpanel" aria-labelledby="t-oto" hidden>
@@ -141,7 +158,13 @@ summary{min-height:48px;padding-block:12px;font-weight:600;cursor:pointer}
 <label for="gsifre">Şifre (telefon kullanıcısı)</label><input id="gsifre" type="password" autocomplete="current-password" required>
 <p id="girisnot" role="status"></p>
 <div class="iki"><button id="giriskapat" type="button">Vazgeç</button><button id="girisgonder" type="submit">Bağlan</button></div>
-<button id="girissil" type="button">Bu telefondan sil</button></form></dialog>
+<button id="girissil" type="button">Bu telefondan sil</button>
+<details><summary>Kutunun Wi-Fi ağını değiştir</summary><ol><li>Kutudaki kartın BOOT düğmesini 5 saniye basılı tut. Mavi ışık hızlı yanıp söner.</li><li>Telefonda Wi-Fi ayarlarından <b>Kumanda-Kurulum</b> ağına bağlan. Şifre: <b>kumanda2026</b></li><li>Kurulum sayfası kendiliğinden açılır. Açılmazsa Safari'de 192.168.4.1 yaz.</li><li>Ev ağını seç, şifresini gir.</li></ol></details></form></dialog>
+<dialog id="tanit" aria-labelledby="tanith"><header><h2 id="tanith">Kumandayı tanıt</h2><button id="tkapat" type="button">Kapat</button></header>
+<p id="tuyari" role="status" hidden></p>
+<div id="tliste"><p class="note" id="tsayi"></p><div id="tsatir"></div></div>
+<div id="tadim" hidden><h3 id="tad"></h3><p id="tnot" role="status"></p><div id="tcubuk" hidden><i></i></div>
+<div id="tdugme"></div></div></dialog>
 <dialog id="ayar" aria-labelledby="ayarh"><h2 id="ayarh">Kapı ayarları</h2>
 <div class="ay" data-k="0"><span><b>Aç / Dur basışı</b><small>Rölenin çekili kalma süresi</small></span><button type="button" data-y="-1" aria-label="Aç / Dur basışını azalt">−</button><output></output><button type="button" data-y="1" aria-label="Aç / Dur basışını artır">+</button></div>
 <div class="ay" data-k="1"><span><b>Yaya geçişi basışı</b><small>Kapı en az 2 sn istiyor</small></span><button type="button" data-y="-1" aria-label="Yaya geçişi basışını azalt">−</button><output></output><button type="button" data-y="1" aria-label="Yaya geçişi basışını artır">+</button></div>
@@ -198,24 +221,70 @@ const draw=g=>{$(g+'list').innerHTML=names[g].map((n,i)=>{const id=g+i;return `<
 $('allkeys').innerHTML=keys('Hepsi','all',false);$('verkeys').innerHTML=keys('Tüm camlar','verall',true);draw('ev');draw('ver');
 const say=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(hideMsg);hideMsg=setTimeout(()=>$('msg').hidden=true,2600)};
 const send=(id,c)=>{
-  const at=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),t=`Deneme: ${c}, ${at}`;
+  const at=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
   if(id==='gate')return kapiGonder(at,c);
-  const ids=id==='all'?names.ev.map((_,i)=>'ev'+i):id==='verall'?names.ver.map((_,i)=>'ver'+i):[id];
-  ids.forEach(x=>{last[x]=t;$('l-'+x).textContent=t});
-  const g=id.startsWith('ver')?'ver':'ev';
-  say(`${id==='all'?'Tüm ev panjurları':id==='verall'?'Tüm camlar':names[g][+id.slice(g.length)]}: ${c}. Taslak, sinyal gönderilmedi`);
+  return rfGonder(id,c,at);
 };
 // otopark: MQTT baglantisi
 const KOK='ev/otopark/',ANLAM={'cok-erken':'Az önce komut gitti. Birkaç saniye bekle.',eski:'Komut geç ulaştı, güvenlik için uygulanmadı. Tekrar dene.',tekrar:'Bu komut zaten işlendi.','saat-yok':'ESP32 saatini henüz almadı. Birkaç saniye sonra dene.',bilinmeyen:'ESP32 komutu tanımadı.',gecersiz:'ESP32 bu değerleri kabul etmedi.'};
 let bagli=false,esp=false,bekleyen=null,cevapSure=0,sureler=null,taslak=[],gonderilen=[];
-const durumYaz=()=>{const ok=bagli&&esp;$('net').classList.toggle('off',!ok);$('net').querySelector('span').textContent=!mq?'Giriş gerekli':!bagli?'Bağlanıyor':esp?'Çevrimiçi':'Çevrimdışı';$('ayarac').disabled=!ok||!sureler;for(const x of['gate','yaya']){$(x).disabled=!ok;if(!ok&&$(x).classList.contains('on'))stop()}};
+const durumYaz=()=>{const ok=bagli&&esp;$('net').classList.toggle('off',!ok);$('net').querySelector('span').textContent=!mq?'Giriş gerekli':!bagli?'Bağlanıyor':esp?'Çevrimiçi':'Çevrimdışı';$('ayarac').disabled=!ok||!sureler;if($('tanit').open)tUyari();for(const x of['gate','yaya']){$(x).disabled=!ok;if(!ok&&$(x).classList.contains('on'))stop()}};
+// panjur ve cam kumandasi (RF)
+const RF='ev/rf/',HARF={yukarı:'y',dur:'d',aşağı:'a'},KELIME={y:'yukarı',d:'dur',a:'aşağı'};
+let kod={},rfVar=false,sahte=false,rfBekle={},T=null,tSaat=0;
+const grupAd=id=>id==='all'?'Tüm panjurlar':id==='verall'?'Tüm camlar':id.startsWith('ver')?names.ver[+id.slice(3)]:names.ev[+id.slice(2)];
+const yuvaAd=y=>{const [id,h]=y.split('-');return grupAd(id)+' · '+KELIME[h]};
+const rfListe=m=>{const p=m.split(';');sahte=p[0]==='sahte';rfVar=true;kod={};for(const x of(p[1]||'').split(',').filter(Boolean)){const [y,mhz]=x.split(':');kod[y]=mhz}if($('tanit').open){tUyari();if(!T||T.asama==='bos')T?tAdim(T.yuva):tCiz()}};
+const rfYolla=(is,yuva,sure,cevap)=>{const id=[...crypto.getRandomValues(new Uint8Array(4))].map(x=>x.toString(16).padStart(2,'0')).join('');rfBekle[id]={cevap,z:setTimeout(()=>{delete rfBekle[id];cevap('yok',[])},sure)};mq.publish(RF+'komut',[id,Date.now(),is,yuva].join(),{qos:0,retain:false});return id};
+const rfCevap=m=>{const [id,c,...ek]=m.split(','),b=rfBekle[id];if(!b)return;clearTimeout(b.z);if(c==='dinliyor'||c==='alindi')b.z=setTimeout(()=>{delete rfBekle[id];b.cevap('yok',[])},25000);else delete rfBekle[id];b.cevap(c,ek)};
+const RFHATA={yok:'Cevap gelmedi. Bağlantıyı kontrol edip tekrar dene.',mesgul:'Başka bir telefon şu anda kumanda tanıtıyor.',bos:'Bu düğme tanıtılmamış.',eski:ANLAM.eski,'saat-yok':ANLAM['saat-yok'],bilinmeyen:ANLAM.bilinmeyen};
+const rfGonder=(id,c,at)=>{const y=id+'-'+HARF[c],ad=grupAd(id);
+  if(!bagli||!esp)return say('ESP32 çevrimdışı, komut gönderilmedi');
+  if(!rfVar)return say('Karttaki kod henüz panjurları desteklemiyor');
+  if(!kod[y])return say(ad+', '+c+': önce kumandayı tanıt');
+  const yaz=t=>{const ids=id==='all'?names.ev.map((_,i)=>'ev'+i):id==='verall'?names.ver.map((_,i)=>'ver'+i):[id];ids.forEach(x=>{last[x]=t;$('l-'+x).textContent=t});id.startsWith('ver')?pick():pickEv()};
+  rfYolla('gonder',y,6000,s=>{if(s==='tamam'){yaz(c+(sahte?' (deneme), ':', ')+at);say(ad+': '+c+(sahte?'. Deneme sinyali, panjur hareket etmez':' sinyali gönderildi'))}else say(RFHATA[s]||'Bilinmeyen cevap')})};
+const tUyari=()=>{const t=!bagli||!esp?'ESP32 çevrimdışı. Tanıtmak için kart bağlı olmalı.':!rfVar?'Karttaki kod henüz kumanda tanıtmayı desteklemiyor.':sahte?'Deneme modu: sinyaller sahte, panjurlar hareket etmez.':'';$('tuyari').textContent=t;$('tuyari').hidden=!t};
+const TG={ev:['ev0','ev1','ev2','ev3','ev4','ev5','all'],ver:['ver0','ver1','ver2','ver3','ver4','ver5','ver6','verall']};let tGrup='ev';
+const sira=()=>TG[tGrup].flatMap(i=>['y','d','a'].map(h=>i+'-'+h));
+const tCiz=()=>{T=null;clearInterval(tSaat);$('tadim').hidden=true;$('tliste').hidden=false;$('tanith').textContent=tGrup==='ev'?'Panjur kumandası':'Cam kumandası';const l=sira();$('tsayi').textContent=`Tanıtmak istediğin düğmeye dokun. ${l.filter(y=>kod[y]).length} / ${l.length} tanıtıldı.`;
+  $('tsatir').innerHTML=TG[tGrup].map(i=>`<div class="ts"><b>${esc(grupAd(i))}</b>${['y','d','a'].map(h=>{const v=kod[i+'-'+h];return `<button type="button" class="${v?'var':''}" data-yuva="${i}-${h}" aria-label="${esc(grupAd(i))} ${KELIME[h]}, ${v?'tanıtıldı':'tanıtılmadı'}">${icon[KELIME[h]]}</button>`}).join('')}</div>`).join('');tUyari()};
+const tYaz=(not,dugme,sn)=>{clearInterval(tSaat);$('tnot').textContent=not;$('tcubuk').hidden=!sn;if(sn){const son=Date.now()+sn*1000,f=()=>{$('tcubuk').firstElementChild.style.transform=`scaleX(${Math.max(0,(son-Date.now())/sn/1000)})`};f();tSaat=setInterval(f,200)}
+  $('tdugme').innerHTML=dugme.map(([k,t,c])=>`<button type="button" data-is="${k}" class="${c||''}">${t}</button>`).join('')};
+const tMhz=x=>x.replace('.',',')+' MHz';
+const LIS=['liste','Listeye dön'];
+const tAdim=y=>{T={yuva:y,asama:'bos'};$('tliste').hidden=true;$('tadim').hidden=false;$('tad').textContent=yuvaAd(y);$('tanit').scrollTop=0;tUyari();
+  kod[y]?tYaz(`Tanıtıldı, ${tMhz(kod[y])}.`,[['dene2','Dene','ana'],['tanit','Yeniden tanıt'],['sil','Tanıtmayı sil','sil'],LIS]):tYaz('Kumandayı eline al, kutunun yakınında dur. Tanıt düğmesine bastıktan sonra kumandanın bu düğmesine basacaksın.',[['tanit','Tanıt','ana'],LIS])};
+const tHata=c=>{if(T)T.asama='bos';tYaz(RFHATA[c]||'Bilinmeyen cevap',[['tanit','Tekrar dene','ana'],LIS])};
+const tHazir=t=>tYaz(t,[['dene','Dene','ana'],['kaydet','Kaydet'],['tanit','Baştan tanıt'],LIS]);
+const tIptal=()=>{if(T&&T.asama!=='bos'&&bagli)rfYolla('iptal',T.yuva,4000,()=>{});if(T)T.asama='bos'};
+const TIS={
+  liste(){tIptal();tCiz()},
+  tanit(){const t=T;t.asama='dinle';tYaz('ESP32 hazırlanıyor…',[LIS]);rfYolla('tanit',t.yuva,6000,(c,ek)=>{if(T!==t||t.asama==='bos')return;
+    if(c==='dinliyor')tYaz('Kumandada bu düğmeye bir kez, kısaca bas.',[LIS],20);
+    else if(c==='alindi')tYaz(`Sinyal alındı, ${tMhz(ek[0])}. Doğrulamak için aynı düğmeye bir kez daha bas.`,[LIS],20);
+    else if(c==='hazir'){t.asama='hazir';tHazir('İki sinyal aynı. Önce Dene ile doğru yerin hareket ettiğini gör, sonra kaydet.')}
+    else if(c==='farkli'){t.asama='bos';tYaz('İki basışta farklı kod geldi. Yanlış düğmeye basmış olabilirsin, bir kez daha dene. Hep farklı çıkıyorsa kumanda değişken kod kullanıyordur ve bu yöntemle çalışmaz.',[['tanit','Tekrar dene','ana'],LIS])}
+    else if(c==='sure-doldu'){t.asama='bos';tYaz('Sinyal gelmedi. Kumandayı kutuya yaklaştır ve pilini kontrol et.',[['tanit','Tekrar dene','ana'],LIS])}
+    else if(c!=='iptal')tHata(c)})},
+  dene(){const t=T;tYaz('Gönderiliyor…',[LIS]);rfYolla('dene',t.yuva,6000,c=>{if(T===t)c==='tamam'?tHazir(sahte?'Deneme sinyali gönderildi. Gerçek kartta burada panjur hareket edecek.':'Sinyal gönderildi. Doğru yer hareket ettiyse kaydet, etmediyse baştan tanıt.'):tHata(c)})},
+  dene2(){const t=T;rfYolla('gonder',t.yuva,6000,c=>{if(T===t)$('tnot').textContent=c==='tamam'?(sahte?'Deneme sinyali gönderildi.':'Sinyal gönderildi.'):RFHATA[c]||'Bilinmeyen cevap'})},
+  kaydet(){const t=T;tYaz('Kaydediliyor…',[LIS]);rfYolla('kaydet',t.yuva,6000,(c,ek)=>{if(T!==t)return;if(c!=='kaydedildi')return tHata(c);t.asama='bitti';kod[t.yuva]=ek[0];const l=sira(),n=l.indexOf(t.yuva),yeni=[...l.slice(n+1),...l.slice(0,n)].find(y=>!kod[y]);
+    tYaz('Kaydedildi, '+tMhz(ek[0])+'.',[...(yeni?[['sonraki','Sıradaki: '+esc(yuvaAd(yeni)),'ana']]:[]),LIS]);t.yeni=yeni})},
+  sonraki(){tAdim(T.yeni)},
+  sil(){const t=T;tYaz(yuvaAd(t.yuva)+' tanıtması silinsin mi? Bu düğme yeniden tanıtılana kadar çalışmaz.',[['silevet','Sil','sil'],['vazgec','Vazgeç']])},
+  vazgec(){tAdim(T.yuva)},
+  silevet(){const t=T;rfYolla('sil',t.yuva,6000,c=>{if(T!==t)return;if(c!=='silindi')return tHata(c);delete kod[t.yuva];tAdim(t.yuva)})}};
+$('tanit').addEventListener('click',e=>{const y=e.target.closest('[data-yuva]');if(y)return tAdim(y.dataset.yuva);const b=e.target.closest('[data-is]');if(!b)return;if(!['liste','vazgec','sonraki','sil'].includes(b.dataset.is)&&(!bagli||!esp||!rfVar)){tUyari();return say(bagli&&esp?'Karttaki kod kumanda tanıtmayı desteklemiyor':'ESP32 çevrimdışı')}TIS[b.dataset.is]()});
+$('tkapat').onclick=()=>$('tanit').close();$('tanit').addEventListener('close',()=>{tIptal();clearInterval(tSaat);T=null});
+document.querySelectorAll('.tanitac').forEach(b=>b.onclick=()=>{tGrup=b.dataset.g;tCiz();$('tanit').showModal();$('tanit').scrollTop=0});
 const kapiSonuc=t=>{$('gatelast').textContent=t;say(t)};
 let mq=null,bilgi=null,gizli=0;
 try{bilgi=JSON.parse(localStorage.getItem('kumanda'))}catch{}
 const girisAc=t=>{$('gadres').value=bilgi?.adres||$('gadres').value;$('gsifre').value='';$('girisnot').textContent=t||'';$('girissil').hidden=!bilgi;$('girisgonder').disabled=false;if(!$('giris').open)$('giris').showModal()};
 const baglan=(adres,sifre)=>{
   mq?.end(true);bagli=esp=false;const c=mq=mqtt.connect(window.SUNUCU_TEST||`wss://${adres}:8084/mqtt`,{clientId:'tel-'+Math.random().toString(16).slice(2,10),username:'telefon',password:sifre,reconnectPeriod:3000,connectTimeout:8000,keepalive:20,queueQoSZero:false});
-  c.on('connect',()=>{if(c!==mq)return;bagli=true;c.subscribe([KOK+'cevap',KOK+'durum',KOK+'ayar'],{qos:1});
+  c.on('connect',()=>{if(c!==mq)return;bagli=true;c.subscribe([KOK+'cevap',KOK+'durum',KOK+'ayar',RF+'cevap',RF+'liste'],{qos:1});
     if($('giris').open&&$('girisgonder').disabled){bilgi={adres,sifre};try{localStorage.setItem('kumanda',JSON.stringify(bilgi))}catch{}$('giris').close();say('Sunucuya bağlandı')}durumYaz()});
   c.on('close',()=>{if(c!==mq)return;bagli=esp=false;durumYaz()});
   c.on('error',e=>{if(c!==mq||![4,5,134,135].includes(e.code))return;c.end(true);mq=null;bagli=esp=false;durumYaz();girisAc('Şifre kabul edilmedi. Kontrol edip tekrar yaz.')});
@@ -228,7 +297,7 @@ $('girisf').onsubmit=e=>{e.preventDefault();const a=$('gadres').value.trim().toL
   setTimeout(()=>{if(c!==mq||bagli||!$('giris').open)return;c.end(true);mq=null;durumYaz();$('girisgonder').disabled=false;$('girisnot').textContent='Sunucuya ulaşılamadı. Adresi ve interneti kontrol et.'},12000)};
 // iPhone arka planda baglantiyi olduruyor: donunce yeniden baglan
 document.addEventListener('visibilitychange',()=>{if(document.hidden)gizli=Date.now();else if(bilgi&&!$('giris').open&&(!bagli||Date.now()-gizli>5000))baglan(bilgi.adres,bilgi.sifre)});
-const gelen=(k,m)=>{m=m.toString();if(k===KOK+'durum'){esp=m==='cevrimici';return durumYaz()}
+const gelen=(k,m)=>{m=m.toString();if(k===RF+'liste')return rfListe(m);if(k===RF+'cevap')return rfCevap(m);if(k===KOK+'durum'){esp=m==='cevrimici';return durumYaz()}
   if(k===KOK+'ayar'){const v=m.split(',').map(Number);if(v.length===3&&v.every(Number.isFinite)){sureler=v;durumYaz()}return}
   const [id,c]=m.split(',');if(!bekleyen||id!==bekleyen.id)return;clearTimeout(cevapSure);const {at,is}=bekleyen;bekleyen=null;
   if(is==='ayar'){if(c==='kaydedildi'){sureler=[...gonderilen];$('ayar').close();return say('Ayarlar ESP32\'ye kaydedildi')}$('ayarkaydet').disabled=false;$('ayarnot').textContent=ANLAM[c]||'Bilinmeyen cevap';return}
@@ -258,7 +327,7 @@ document.addEventListener('keydown',e=>{const b=e.target.closest?.('.hold');if(b
 document.addEventListener('keyup',stop);
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.hold'))e.preventDefault()});
 $('no').onclick=()=>$('ask').close();
-$('yes').onclick=()=>{$('ask').close();send(...wait);wait[0]==='verall'?pick():pickEv()};
+$('yes').onclick=()=>{$('ask').close();send(...wait)};
 
 const H=2.6;
 let sel=4,yaw=2.359,pitch=.469,mag=1;
