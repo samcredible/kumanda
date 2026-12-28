@@ -74,7 +74,7 @@ main{padding-block:20px 110px}
 #oto p{max-width:34ch;margin:0 auto 10px}
 #msg{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:588px;margin:auto;background:#0b2f36;color:#fff;border-radius:12px;padding:14px 16px;border:1px solid #4d7a80;z-index:3}
 dialog{border:0;border-radius:16px;padding:22px;width:min(340px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
-.iki{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}#giris{width:min(420px,calc(100vw - 24px))}#giris label{display:block;margin:14px 0 6px;font-weight:600}#giris input{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}#girisnot{margin:12px 0;min-height:1.45em;font-size:15px}#girisgonder{background:var(--sun);color:#0e2a30;font-weight:600}#giris ol{margin:0 0 6px;padding-left:22px}#giris li{margin-bottom:8px}#giris{max-height:calc(100dvh - 40px)}#girissil{width:100%;background:none;color:var(--bad)}#ayar{width:min(420px,calc(100vw - 24px))}#ayar .ay{display:grid;grid-template-columns:minmax(0,1fr) 48px 62px 48px;gap:6px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}#ayar .ay b,#ayar .ay small{display:block}#ayar .ay small{color:var(--soft);font-size:13px}#ayar .ay button{min-height:48px;font-size:22px;padding:0}#ayar output{text-align:center;font-weight:600;font-variant-numeric:tabular-nums}#ayarnot{margin:12px 0;font-size:15px}#ayarilk{width:100%;margin-bottom:10px}#ayarkaydet{background:var(--sun);color:#0e2a30;font-weight:600}#ayar button:disabled{opacity:.4}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}#giris{width:min(420px,calc(100vw - 24px))}#giris label{display:block;margin:14px 0 6px;font-weight:600}#giris input{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}#girisnot{margin:12px 0;min-height:1.45em;font-size:15px}#girisgonder{background:var(--sun);color:#0e2a30;font-weight:600}#giris details{margin-top:6px}#giris ol{margin:0 0 6px;padding-left:22px}#giris li{margin-bottom:8px}#giris{max-height:calc(100dvh - 40px)}#girissil{width:100%;background:none;color:var(--bad)}#ayar{width:min(420px,calc(100vw - 24px))}#ayar .ay{display:grid;grid-template-columns:minmax(0,1fr) 48px 62px 48px;gap:6px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}#ayar .ay b,#ayar .ay small{display:block}#ayar .ay small{color:var(--soft);font-size:13px}#ayar .ay button{min-height:48px;font-size:22px;padding:0}#ayar output{text-align:center;font-weight:600;font-variant-numeric:tabular-nums}#ayarnot{margin:12px 0;font-size:15px}#ayarilk{width:100%;margin-bottom:10px}#ayarkaydet{background:var(--sun);color:#0e2a30;font-weight:600}#ayar button:disabled{opacity:.4}
 .tanitac{width:100%;margin:4px 0 12px}
 #tanit{width:min(520px,calc(100vw - 20px));max-height:calc(100dvh - 40px - env(safe-area-inset-top));padding:0 18px 18px}
 #tanit header{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:var(--bg);color:var(--ink);padding:14px 0 10px;z-index:2}
@@ -153,12 +153,12 @@ summary{min-height:48px;padding-block:12px;font-weight:600;cursor:pointer}
 <div id="msg" role="status" hidden></div>
 <dialog id="giris" aria-labelledby="girish"><form id="girisf"><h2 id="girish">Sunucuya bağlan</h2>
 <p class="note">Bilgiler yalnızca bu telefonda saklanır.</p>
-<label for="gadres">Sunucu adresi</label><input id="gadres" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" required>
 <input type="text" name="username" value="telefon" autocomplete="username" readonly hidden>
 <label for="gsifre">Şifre (telefon kullanıcısı)</label><input id="gsifre" type="password" autocomplete="current-password" required>
 <p id="girisnot" role="status"></p>
 <div class="iki"><button id="giriskapat" type="button">Vazgeç</button><button id="girisgonder" type="submit">Bağlan</button></div>
 <button id="girissil" type="button">Bu telefondan sil</button>
+<details id="gadresk"><summary>Sunucu adresi</summary><input id="gadres" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"  aria-label="Sunucu adresi"></details>
 <details><summary>Kutunun Wi-Fi ağını değiştir</summary><ol><li>Kutudaki kartın BOOT düğmesini 5 saniye basılı tut. Mavi ışık hızlı yanıp söner.</li><li>Telefonda Wi-Fi ayarlarından <b>Kumanda-Kurulum</b> ağına bağlan. Şifre: <b>kumanda2026</b></li><li>Kurulum sayfası kendiliğinden açılır. Açılmazsa Safari'de 192.168.4.1 yaz.</li><li>Ev ağını seç, şifresini gir.</li></ol></details></form></dialog>
 <dialog id="tanit" aria-labelledby="tanith"><header><h2 id="tanith">Kumandayı tanıt</h2><button id="tkapat" type="button">Kapat</button></header>
 <p id="tuyari" role="status" hidden></p>
@@ -279,9 +279,10 @@ $('tanit').addEventListener('click',e=>{const y=e.target.closest('[data-yuva]');
 $('tkapat').onclick=()=>$('tanit').close();$('tanit').addEventListener('close',()=>{tIptal();clearInterval(tSaat);T=null});
 document.querySelectorAll('.tanitac').forEach(b=>b.onclick=()=>{tGrup=b.dataset.g;tCiz();$('tanit').showModal();$('tanit').scrollTop=0});
 const kapiSonuc=t=>{$('gatelast').textContent=t;say(t)};
+const SUNUCU='l1a771aa.aka.eu-central-1.emqxsl.com';
 let mq=null,bilgi=null,gizli=0;
 try{bilgi=JSON.parse(localStorage.getItem('kumanda'))}catch{}
-const girisAc=t=>{$('gadres').value=bilgi?.adres||$('gadres').value;$('gsifre').value='';$('girisnot').textContent=t||'';$('girissil').hidden=!bilgi;$('girisgonder').disabled=false;if(!$('giris').open)$('giris').showModal()};
+const girisAc=t=>{$('gadres').value=bilgi?.adres||$('gadres').value||SUNUCU;$('gsifre').value='';$('girisnot').textContent=t||'';$('girissil').hidden=!bilgi;$('girisgonder').disabled=false;if(!$('giris').open)$('giris').showModal()};
 const baglan=(adres,sifre)=>{
   mq?.end(true);bagli=esp=false;const c=mq=mqtt.connect(window.SUNUCU_TEST||`wss://${adres}:8084/mqtt`,{clientId:'tel-'+Math.random().toString(16).slice(2,10),username:'telefon',password:sifre,reconnectPeriod:3000,connectTimeout:8000,keepalive:20,queueQoSZero:false});
   c.on('connect',()=>{if(c!==mq)return;bagli=true;c.subscribe([KOK+'cevap',KOK+'durum',KOK+'ayar',RF+'cevap',RF+'liste'],{qos:1});
@@ -292,9 +293,9 @@ const baglan=(adres,sifre)=>{
 $('girisac').onclick=()=>girisAc();$('giriskapat').onclick=()=>{$('giris').close();if(bilgi&&!bagli)baglan(bilgi.adres,bilgi.sifre)};
 $('girissil').onclick=()=>{try{localStorage.removeItem('kumanda')}catch{}bilgi=null;mq?.end(true);mq=null;bagli=esp=false;durumYaz();$('gadres').value='';girisAc('Bilgiler bu telefondan silindi.')};
 $('girisf').onsubmit=e=>{e.preventDefault();const a=$('gadres').value.trim().toLowerCase().replace(/^\w+:\/\//,'').replace(/[:/].*$/,'');
-  if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(a)){$('girisnot').textContent='Adres eksik ya da hatalı.';return}
+  if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(a)){$('girisnot').textContent='Sunucu adresi eksik ya da hatalı.';$('gadresk').open=true;return}
   $('gadres').value=a;$('girisgonder').disabled=true;$('girisnot').textContent='Bağlanıyor…';baglan(a,$('gsifre').value);const c=mq;
-  setTimeout(()=>{if(c!==mq||bagli||!$('giris').open)return;c.end(true);mq=null;durumYaz();$('girisgonder').disabled=false;$('girisnot').textContent='Sunucuya ulaşılamadı. Adresi ve interneti kontrol et.'},12000)};
+  setTimeout(()=>{if(c!==mq||bagli||!$('giris').open)return;c.end(true);mq=null;durumYaz();$('girisgonder').disabled=false;$('girisnot').textContent='Sunucuya ulaşılamadı. İnterneti kontrol et.'},12000)};
 // iPhone arka planda baglantiyi olduruyor: donunce yeniden baglan
 document.addEventListener('visibilitychange',()=>{if(document.hidden)gizli=Date.now();else if(bilgi&&!$('giris').open&&(!bagli||Date.now()-gizli>5000))baglan(bilgi.adres,bilgi.sifre)});
 const gelen=(k,m)=>{m=m.toString();if(k===RF+'liste')return rfListe(m);if(k===RF+'cevap')return rfCevap(m);if(k===KOK+'durum'){esp=m==='cevrimici';return durumYaz()}
