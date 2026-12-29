@@ -39,7 +39,7 @@ h1{font-size:30px;line-height:1.05;font-weight:800}
 #net{border-radius:10px}
 .slats{position:relative;z-index:3;height:44px;background:repeating-linear-gradient(#e9f0ef 0 8px,#9fb4b6 8px 9px,#ffc83d 9px 11px)}
 nav{position:sticky;top:0;padding-top:env(safe-area-inset-top);margin-top:calc(-1*env(safe-area-inset-top));z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .in{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-block:10px}
+nav .in{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-block:10px}
 nav button[aria-selected=true]{background:var(--top);color:#fff;font-weight:600}
 main{padding-block:20px 110px}
 </style>
@@ -47,7 +47,8 @@ main{padding-block:20px 110px}
 <nav><div class="in" role="tablist">
 <button role="tab" id="t-ev" aria-controls="ev" aria-selected="true">Ev</button>
 <button role="tab" id="t-ver" aria-controls="ver" aria-selected="false">Veranda</button>
-<button role="tab" id="t-oto" aria-controls="oto" aria-selected="false">Otopark</button></div></nav>
+<button role="tab" id="t-oto" aria-controls="oto" aria-selected="false">Otopark</button>
+<button role="tab" id="t-aya" aria-controls="aya" aria-selected="false">Ayarlar</button></div></nav>
 
 <main class="in">
 <style>
@@ -76,9 +77,17 @@ main{padding-block:20px 110px}
 dialog{border:0;border-radius:16px;padding:22px;width:min(340px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
 .iki{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}#giris{width:min(420px,calc(100vw - 24px))}#giris label{display:block;margin:14px 0 6px;font-weight:600}#giris input{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}#girisnot{margin:12px 0;min-height:1.45em;font-size:15px}#girisgonder{background:var(--sun);color:#0e2a30;font-weight:600}#giris details{margin-top:6px}#giris ol{margin:0 0 6px;padding-left:22px}#giris li{margin-bottom:8px}#giris{max-height:calc(100dvh - 40px)}#girissil{width:100%;background:none;color:var(--bad)}#ayar{width:min(420px,calc(100vw - 24px))}#ayar .ay{display:grid;grid-template-columns:minmax(0,1fr) 48px 62px 48px;gap:6px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}#ayar .ay b,#ayar .ay small{display:block}#ayar .ay small{color:var(--soft);font-size:13px}#ayar .ay button{min-height:48px;font-size:22px;padding:0}#ayar output{text-align:center;font-weight:600;font-variant-numeric:tabular-nums}#ayarnot{margin:12px 0;font-size:15px}#ayarilk{width:100%;margin-bottom:10px}#ayarkaydet{background:var(--sun);color:#0e2a30;font-weight:600}#ayar button:disabled{opacity:.4}
 .tanitac{width:100%;margin:4px 0 12px}
+.kart{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}.kart h3{margin:0 0 2px;font-size:18px}.kart>button{width:100%;margin:10px 0 0}.kart details{margin-top:12px}.kart summary{padding-bottom:4px}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) 48px 58px 48px;gap:6px;align-items:center;margin-top:10px}.sr button{font-size:22px;padding:0}.sr output{text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.ad{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding-block:6px}.ad input{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.ad small{color:var(--soft);font-size:14px;min-width:92px;text-align:right}
+#wifi ol{margin:0 0 12px;padding-left:22px}#wifi li{margin-bottom:8px}#wifibas{background:var(--sun);color:#0e2a30;font-weight:600}
+nav button{padding:0 2px;font-size:15px}
+.sec{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--key);border-radius:12px;padding:4px;margin:0 0 12px}
+.sec button{min-height:46px;padding:4px 6px;background:none;border-radius:9px;line-height:1.2}.sec button[aria-pressed=true]{background:var(--top);color:#fff;font-weight:600}
+.sec small{display:block;font-size:13px;font-weight:400}
 #tanit{width:min(520px,calc(100vw - 20px));max-height:calc(100dvh - 40px - env(safe-area-inset-top));padding:0 18px 18px}
 #tanit header{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:var(--bg);color:var(--ink);padding:14px 0 10px;z-index:2}
-#tanit header button{padding:0 16px}#tanit p{margin:0 0 10px}#tanit div{display:block}
+#tanit header button{padding:0 16px}#tanit p{margin:0 0 10px}#tanit div{display:block}#tanit .sec{display:grid}
 #tuyari{background:var(--key);border-radius:10px;padding:10px 12px;font-size:15px}
 #tanit .ts{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,52px);gap:6px;align-items:center;padding-block:8px;border-bottom:1px solid var(--line)}
 #tanit .ts b{font-weight:600;overflow-wrap:anywhere}
@@ -86,7 +95,7 @@ dialog{border:0;border-radius:16px;padding:22px;width:min(340px,calc(100vw - 32p
 #tanit .ts button.var{background:var(--top);color:#fff}
 #tanit .ts button.var::after{content:"✓";position:absolute;right:5px;top:1px;font-size:13px;font-weight:700;color:var(--sun)}
 #tad{margin:4px 0 8px;font-size:20px;line-height:1.25}#tnot{font-size:17px;min-height:4.4em}
-#tnot{white-space:pre-line}#tanit .cs{grid-template-columns:minmax(0,1fr) 130px}#tcubuk{height:8px;border-radius:4px;background:var(--key);overflow:hidden;margin-bottom:14px}
+#tanit .ts[hidden]{display:none}#tsure output{text-align:center;font-weight:600}#tnot{white-space:pre-line}#tanit .cs{grid-template-columns:minmax(0,1fr) 130px}#tcubuk{height:8px;border-radius:4px;background:var(--key);overflow:hidden;margin-bottom:14px}
 #tcubuk i{display:block;height:100%;background:var(--sun);transform-origin:left}
 #tdugme button{display:block;width:100%;min-height:54px;margin-bottom:10px;font-weight:600}
 #tdugme .ana{background:var(--sun);color:#0e2a30}#tdugme .sil{background:none;color:var(--bad)}#tdugme button:disabled{opacity:.45}
@@ -119,24 +128,25 @@ summary{min-height:48px;padding-block:12px;font-weight:600;cursor:pointer}
 <div id="stageev" class="stage" role="img" aria-label="Evin 3 boyutlu modeli. Panjur seçmek için alttaki düğmeler de kullanılabilir."></div>
 <div id="views"><button id="roofev" type="button">Çatıyı kapat</button><button id="zoomev" type="button" aria-pressed="false">Yakından gör</button><button id="namesev" type="button" aria-pressed="false">Oda adlarını göster</button></div>
 <div class="turn"><button id="prevev" type="button" aria-label="Önceki panjur"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="note">Panjura veya odaya dokun. Kaydır: döner, açı değişir. İki parmak: yakınlaşır.</span><button id="nextev" type="button" aria-label="Sonraki panjur"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="iki"><button id="etek" type="button"></button><button id="ehep" type="button"></button></div>
 <div id="pickev" class="pick"></div>
 <div class="all" style="margin-top:12px"><b>Tüm panjurlar</b><div class="keys" id="allkeys"><button type="button" class="tap" data-id="all" data-c="yukarı" aria-label="Hepsi yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="all" data-c="dur" aria-label="Hepsi dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="tap" data-id="all" data-c="aşağı" aria-label="Hepsi aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div>
-<button class="tanitac" type="button" data-g="ev">Kumandayı tanıt</button>
-<p class="note">Düğmeler, kumanda tanıtıldıktan sonra çalışır.</p>
-<details id="listev"><summary>Liste görünümü</summary><button id="edit" type="button" aria-pressed="false" style="padding:0 14px">Adları düzenle</button><div id="evlist"><div class="row"><div><b>Ebeveyn odası</b><small id="l-ev0">Kanal 1</small></div><div class="keys"><button type="button" class="tap" data-id="ev0" data-c="yukarı" aria-label="Ebeveyn odası yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ev0" data-c="dur" aria-label="Ebeveyn odası dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="tap" data-id="ev0" data-c="aşağı" aria-label="Ebeveyn odası aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Çocuk odası</b><small id="l-ev1">Kanal 2</small></div><div class="keys"><button type="button" class="tap" data-id="ev1" data-c="yukarı" aria-label="Çocuk odası yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ev1" data-c="dur" aria-label="Çocuk odası dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="tap" data-id="ev1" data-c="aşağı" aria-label="Çocuk odası aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Oda 1</b><small id="l-ev2">Kanal 3</small></div><div class="keys"><button type="button" class="tap" data-id="ev2" data-c="yukarı" aria-label="Oda 1 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ev2" data-c="dur" aria-label="Oda 1 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="tap" data-id="ev2" data-c="aşağı" aria-label="Oda 1 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Mutfak, veranda yanı</b><small id="l-ev3">Kanal 4</small></div><div class="keys"><button type="button" class="tap" data-id="ev3" data-c="yukarı" aria-label="Mutfak, veranda yanı yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ev3" data-c="dur" aria-label="Mutfak, veranda yanı dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="tap" data-id="ev3" data-c="aşağı" aria-label="Mutfak, veranda yanı aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Mutfak, yan cephe</b><small id="l-ev4">Kanal 5</small></div><div class="keys"><button type="button" class="tap" data-id="ev4" data-c="yukarı" aria-label="Mutfak, yan cephe yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ev4" data-c="dur" aria-label="Mutfak, yan cephe dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="tap" data-id="ev4" data-c="aşağı" aria-label="Mutfak, yan cephe aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Misafir odası</b><small id="l-ev5">Kanal 6</small></div><div class="keys"><button type="button" class="tap" data-id="ev5" data-c="yukarı" aria-label="Misafir odası yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ev5" data-c="dur" aria-label="Misafir odası dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="tap" data-id="ev5" data-c="aşağı" aria-label="Misafir odası aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div></div></details>
+<p class="note">Konum, uygulamadan verilen komutlara göre tahmindir. Kumandayla oynattıysan "Modelde" düğmeleriyle düzelt.</p>
+
 </section>
 <section id="ver" role="tabpanel" aria-labelledby="t-ver" hidden>
 <style>
 #scene{pointer-events:auto;display:block;width:100%;height:auto;stroke:none}
 </style>
-<h2 style="margin-bottom:12px">Veranda camları</h2>
+<h2 style="margin-bottom:12px">Veranda</h2>
+<div class="sec" role="group" aria-label="Neyi kontrol edeceksin"><button type="button" data-kat="ver" aria-pressed="true">Camlar</button><button type="button" data-kat="zip" aria-pressed="false">Zip perdeler</button></div>
 <div id="stage" class="stage"><svg id="scene" viewBox="0 18 360 268" role="img" aria-label="Verandanın 3 boyutlu modeli. Cam seçmek için alttaki düğmeler de kullanılabilir."></svg></div>
-<div class="turn"><button id="prev" type="button" aria-label="Önceki cam"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="note">Cama dokun. Kaydır: döner, açı değişir. İki parmak: yakınlaşır.</span><button id="next" type="button" aria-label="Sonraki cam"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="turn"><button id="prev" type="button" aria-label="Önceki"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="note" id="turnnot"></span><button id="next" type="button" aria-label="Sonraki"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="iki"><button id="mtek" type="button"></button><button id="mhep" type="button"></button></div>
 <div id="pick" class="pick"></div>
-<div class="all" style="margin-top:12px"><b>Tüm camlar (kanal 8)</b><div class="keys" id="verkeys"></div></div>
-<p class="note" style="margin-top:10px">Yukarı ve aşağı için 1 saniye basılı tut. Camın altının boş olduğunu gör. Düğmeler, cam eşleştirildikten sonra çalışır.</p>
-<button class="tanitac" type="button" data-g="ver">Camları eşleştir</button>
-<details><summary>Liste görünümü</summary><button id="edit2" type="button" aria-pressed="false" style="padding:0 14px">Adları düzenle</button><div id="verlist"><div class="row"><div><b>Cam 1</b><small id="l-ver0">Kanal 1</small></div><div class="keys"><button type="button" class="hold" data-id="ver0" data-c="yukarı" aria-label="Cam 1 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ver0" data-c="dur" aria-label="Cam 1 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="hold" data-id="ver0" data-c="aşağı" aria-label="Cam 1 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Cam 2</b><small id="l-ver1">Kanal 2</small></div><div class="keys"><button type="button" class="hold" data-id="ver1" data-c="yukarı" aria-label="Cam 2 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ver1" data-c="dur" aria-label="Cam 2 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="hold" data-id="ver1" data-c="aşağı" aria-label="Cam 2 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Cam 3</b><small id="l-ver2">Kanal 3</small></div><div class="keys"><button type="button" class="hold" data-id="ver2" data-c="yukarı" aria-label="Cam 3 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ver2" data-c="dur" aria-label="Cam 3 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="hold" data-id="ver2" data-c="aşağı" aria-label="Cam 3 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Cam 4</b><small id="l-ver3">Kanal 4</small></div><div class="keys"><button type="button" class="hold" data-id="ver3" data-c="yukarı" aria-label="Cam 4 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ver3" data-c="dur" aria-label="Cam 4 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="hold" data-id="ver3" data-c="aşağı" aria-label="Cam 4 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Cam 5</b><small id="l-ver4">Kanal 5</small></div><div class="keys"><button type="button" class="hold" data-id="ver4" data-c="yukarı" aria-label="Cam 5 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ver4" data-c="dur" aria-label="Cam 5 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="hold" data-id="ver4" data-c="aşağı" aria-label="Cam 5 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Cam 6</b><small id="l-ver5">Kanal 6</small></div><div class="keys"><button type="button" class="hold" data-id="ver5" data-c="yukarı" aria-label="Cam 6 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ver5" data-c="dur" aria-label="Cam 6 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="hold" data-id="ver5" data-c="aşağı" aria-label="Cam 6 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div><div class="row"><div><b>Cam 7</b><small id="l-ver6">Kanal 7</small></div><div class="keys"><button type="button" class="hold" data-id="ver6" data-c="yukarı" aria-label="Cam 7 yukarı"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="tap" data-id="ver6" data-c="dur" aria-label="Cam 7 dur"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"></rect></svg></button><button type="button" class="hold" data-id="ver6" data-c="aşağı" aria-label="Cam 7 aşağı"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></div></div></div></details>
+<div class="all" style="margin-top:12px"><b id="vertum"></b><div class="keys" id="verkeys"></div></div>
+<p class="note" id="vernot" style="margin-top:10px"></p>
+
 </section>
 <section id="oto" role="tabpanel" aria-labelledby="t-oto" hidden>
 <h2 style="text-align:left;margin-bottom:12px">Otopark kapısı</h2>
@@ -144,10 +154,20 @@ summary{min-height:48px;padding-block:12px;font-weight:600;cursor:pointer}
 <div id="otoviews"><button id="oynat" type="button">Modeli aç</button><button id="motor" type="button" aria-pressed="false">Motoru yakından gör</button></div>
 <button id="gate" class="tap" type="button" data-n="Otopark kapısı" data-c="kisa" disabled><span>Aç / Dur</span></button>
 <button id="yaya" class="tap" type="button" data-n="Yaya geçişi" data-c="uzun" disabled><span>Yaya geçişi</span></button>
-<div class="iki"><button id="ayarac" type="button" disabled>Kapı ayarları</button><button id="girisac" type="button">Bağlantı</button></div>
+
 <p>Bir kez dokun. Kapı hareket ederken Aç / Dur onu durdurur.</p>
+<p id="konoto" style="font-weight:600"></p>
 <p class="note" id="gatelast">Henüz komut yok</p>
-<p class="note">Hareket canlandırmadır, kapının gerçek konumunu göstermez.</p>
+<p class="note">Konum, uygulamadan verilen komutlara göre tahmindir. Kapıyı kumanda ya da interkomla oynattıysan üstteki "Modeli" düğmesiyle düzelt.</p>
+</section>
+<section id="aya" role="tabpanel" aria-labelledby="t-aya" hidden>
+<h2 style="margin-bottom:12px">Ayarlar</h2>
+<div class="kart"><h3>Ev panjurları</h3><p class="note" id="sy-ev"></p><button class="tanitac" type="button" data-g="ev">Kumandayı tanıt</button><div class="sr"><span>Tam açılma / kapanma süresi</span><button type="button" data-sg="ev" data-sn="-1" aria-label="Süreyi azalt">−</button><output id="sn-ev"></output><button type="button" data-sg="ev" data-sn="1" aria-label="Süreyi artır">+</button></div><details><summary>Adlar ve konumlar</summary><div id="evlist"></div></details></div>
+<div class="kart"><h3>Veranda camları</h3><p class="note" id="sy-ver"></p><button class="tanitac" type="button" data-g="ver">Camları eşleştir</button><div class="sr"><span>Tam açılma / kapanma süresi</span><button type="button" data-sg="ver" data-sn="-1" aria-label="Süreyi azalt">−</button><output id="sn-ver"></output><button type="button" data-sg="ver" data-sn="1" aria-label="Süreyi artır">+</button></div><details><summary>Adlar ve konumlar</summary><div id="verlist"></div></details></div>
+<div class="kart"><h3>Zip perdeler</h3><p class="note" id="sy-zip"></p><button class="tanitac" type="button" data-g="zip">Kumandayı tanıt</button><div class="sr"><span>Tam açılma / kapanma süresi</span><button type="button" data-sg="zip" data-sn="-1" aria-label="Süreyi azalt">−</button><output id="sn-zip"></output><button type="button" data-sg="zip" data-sn="1" aria-label="Süreyi artır">+</button></div><details><summary>Adlar ve konumlar</summary><div id="ziplist"></div></details></div>
+<div class="kart"><h3>Otopark kapısı</h3><p class="note" id="sy-oto"></p><button id="ayarac" type="button" disabled>Basış süreleri</button><div class="sr"><span>Tam açılma / kapanma süresi</span><button type="button" data-sg="oto" data-sn="-1" aria-label="Süreyi azalt">−</button><output id="sn-oto"></output><button type="button" data-sg="oto" data-sn="1" aria-label="Süreyi artır">+</button></div></div>
+<div class="kart"><h3>Wi-Fi</h3><p class="note" id="sy-wifi"></p><button id="wifiac" type="button">Wi-Fi ağını değiştir</button></div>
+<div class="kart"><h3>Sunucu</h3><p class="note" id="sy-net"></p><button id="girisac" type="button">Bağlantı bilgileri</button></div>
 </section>
 </main>
 <div id="msg" role="status" hidden></div>
@@ -159,12 +179,16 @@ summary{min-height:48px;padding-block:12px;font-weight:600;cursor:pointer}
 <div class="iki"><button id="giriskapat" type="button">Vazgeç</button><button id="girisgonder" type="submit">Bağlan</button></div>
 <button id="girissil" type="button">Bu telefondan sil</button>
 <details id="gadresk"><summary>Sunucu adresi</summary><input id="gadres" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"  aria-label="Sunucu adresi"></details>
-<details><summary>Kutunun Wi-Fi ağını değiştir</summary><ol><li>Kutudaki kartın BOOT düğmesini 5 saniye basılı tut. Mavi ışık hızlı yanıp söner.</li><li>Telefonda Wi-Fi ayarlarından <b>Kumanda-Kurulum</b> ağına bağlan. Şifre: <b>kumanda2026</b></li><li>Kurulum sayfası kendiliğinden açılır. Açılmazsa Safari'de 192.168.4.1 yaz.</li><li>Ev ağını seç, şifresini gir.</li></ol></details></form></dialog>
+</form></dialog>
 <dialog id="tanit" aria-labelledby="tanith"><header><h2 id="tanith">Kumandayı tanıt</h2><button id="tkapat" type="button">Kapat</button></header>
 <p id="tuyari" role="status" hidden></p>
 <div id="tliste"><p class="note" id="tsayi"></p><div id="tsatir"></div></div>
 <div id="tadim" hidden><h3 id="tad"></h3><p id="tnot" role="status"></p><div id="tcubuk" hidden><i></i></div>
 <div id="tdugme"></div></div></dialog>
+<dialog id="wifi" aria-labelledby="wifih"><h2 id="wifih">Wi-Fi ağını değiştir</h2><p id="wifinot" role="status"></p>
+<ol><li><b>Kurulumu aç</b> düğmesine bas. Kart çevrimdışıysa üstündeki BOOT düğmesini 5 saniye basılı tut.</li><li>Telefonun Wi-Fi ayarlarından <b>Kumanda-Kurulum</b> ağına bağlan. Şifre: <b>kumanda2026</b></li><li>Kurulum sayfası kendiliğinden açılır. Açılmazsa Safari'de 192.168.4.1 yaz.</li><li>Ev ağını seç, şifresini gir.</li></ol>
+<p class="note">Evdeyken yap. Kurulum açıkken uygulama kapıyı ve panjurları kontrol edemez. 10 dakika kullanılmazsa kart eski ağa döner.</p>
+<div><button id="wifikapat" type="button">Kapat</button><button id="wifibas" type="button">Kurulumu aç</button></div></dialog>
 <dialog id="ayar" aria-labelledby="ayarh"><h2 id="ayarh">Kapı ayarları</h2>
 <div class="ay" data-k="0"><span><b>Aç / Dur basışı</b><small>Rölenin çekili kalma süresi</small></span><button type="button" data-y="-1" aria-label="Aç / Dur basışını azalt">−</button><output></output><button type="button" data-y="1" aria-label="Aç / Dur basışını artır">+</button></div>
 <div class="ay" data-k="1"><span><b>Yaya geçişi basışı</b><small>Kapı en az 2 sn istiyor</small></span><button type="button" data-y="-1" aria-label="Yaya geçişi basışını azalt">−</button><output></output><button type="button" data-y="1" aria-label="Yaya geçişi basışını artır">+</button></div>
@@ -206,19 +230,16 @@ safe-buffer/index.js:
 const $=i=>document.getElementById(i);
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const icon={yukarı:'<svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg>',dur:'<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" fill="currentColor"/></svg>',aşağı:'<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>'};
-const start={ev:['Ebeveyn odası','Çocuk odası','Oda 1','Mutfak, veranda yanı','Mutfak, yan cephe','Misafir odası'],ver:[1,2,3,4,5,6,7].map(n=>'Cam '+n)};
+const start={ev:['Ebeveyn odası','Çocuk odası','Oda 1','Mutfak, veranda yanı','Mutfak, yan cephe','Misafir odası'],ver:[1,2,3,4,5,6,7].map(n=>'Cam '+n),zip:[1,2,3,4,5,6,7].map(n=>'Perde '+n)};
 let names=start,timer,hideMsg;
-const editing={ev:false,ver:false},last={};
+const last={};
 try{const o=JSON.parse(localStorage.getItem('ev-adlar')),s=JSON.parse(localStorage.getItem('ev-adlar2'))||(o&&{ev:start.ev,ver:o.ver});if(s&&['ev','ver'].every(g=>Array.isArray(s[g])&&s[g].length>=start[g].length))names=s}catch{}
-names={ev:names.ev.slice(0,6).map((n,i)=>/^Panjur \d$/.test(n)?start.ev[i]:String(n)),ver:names.ver.slice(0,7).map(String)};
-let map={0:1,1:2,2:3,3:4,4:5,5:6,6:7};
-try{map=JSON.parse(localStorage.getItem('ev-veranda3'))||map}catch{}
-const E={sel:2,yaw:.38,o:1,open:true,map:{0:1,1:2,2:3,3:4,4:5,5:6},z:0,tilt:0,mag:1,names:false,near:false,draw:null,hit:null};
-try{E.map=JSON.parse(localStorage.getItem('ev-panjur'))||E.map}catch{}
-const chan=(g,i)=>(g==='ev'?E.map:map)[i]||0;
+names={ev:names.ev.slice(0,6).map((n,i)=>/^Panjur \d$/.test(n)?start.ev[i]:String(n)),ver:names.ver.slice(0,7).map(String),zip:(Array.isArray(names.zip)&&names.zip.length>=7?names.zip:start.zip).slice(0,7).map(String)};
+let kat='ver';
+const E={sel:2,yaw:.38,o:1,open:true,z:0,tilt:0,mag:1,names:false,near:false,draw:null,hit:null};
 const keys=(n,id,hold)=>Object.keys(icon).map(c=>`<button type="button" class="${hold&&c!=='dur'?'hold':'tap'}" data-id="${id}" data-c="${c}" aria-label="${esc(n)} ${c}">${icon[c]}</button>`).join('');
-const draw=g=>{$(g+'list').innerHTML=names[g].map((n,i)=>{const id=g+i;return `<div class="row"><div>${editing[g]?`<input id="ad-${id}" data-g="${g}" data-i="${i}" maxlength="24" aria-label="${i+1}. kanal adı" value="${esc(n)}">`:`<b>${esc(n)}</b>`}<small id="l-${id}">${last[id]||(chan(g,i)?'Kanal '+chan(g,i):'Kanal seçilmedi')}</small></div><div class="keys">${chan(g,i)?keys(n,id,g==='ver'):keys(n,id,true).replace(/<button/g,'<button disabled')}</div></div>`}).join('')};
-$('allkeys').innerHTML=keys('Hepsi','all',false);$('verkeys').innerHTML=keys('Tüm camlar','verall',true);draw('ev');draw('ver');
+const draw=g=>{$(g+'list').innerHTML=names[g].map((n,i)=>`<label class="ad"><input id="ad-${g+i}" data-g="${g}" data-i="${i}" maxlength="24" aria-label="${esc(start[g][i])} adı" value="${esc(n)}"><small id="k-${g+i}"></small></label>`).join('')};
+$('allkeys').innerHTML=keys('Hepsi','all',false);draw('ev');draw('ver');draw('zip');
 const say=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(hideMsg);hideMsg=setTimeout(()=>$('msg').hidden=true,2600)};
 const send=(id,c)=>{
   const at=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
@@ -228,13 +249,13 @@ const send=(id,c)=>{
 // otopark: MQTT baglantisi
 const KOK='ev/otopark/',ANLAM={'cok-erken':'Az önce komut gitti. Birkaç saniye bekle.',eski:'Komut geç ulaştı, güvenlik için uygulanmadı. Tekrar dene.',tekrar:'Bu komut zaten işlendi.','saat-yok':'ESP32 saatini henüz almadı. Birkaç saniye sonra dene.',bilinmeyen:'ESP32 komutu tanımadı.',gecersiz:'ESP32 bu değerleri kabul etmedi.'};
 let bagli=false,esp=false,bekleyen=null,cevapSure=0,sureler=null,taslak=[],gonderilen=[];
-const durumYaz=()=>{const ok=bagli&&esp;$('net').classList.toggle('off',!ok);$('net').querySelector('span').textContent=!mq?'Giriş gerekli':!bagli?'Bağlanıyor':esp?'Çevrimiçi':'Çevrimdışı';$('ayarac').disabled=!ok||!sureler;if($('tanit').open)tUyari();for(const x of['gate','yaya']){$(x).disabled=!ok;if(!ok&&$(x).classList.contains('on'))stop()}};
+const durumYaz=()=>{const ok=bagli&&esp;$('net').classList.toggle('off',!ok);$('net').querySelector('span').textContent=!mq?'Giriş gerekli':!bagli?'Bağlanıyor':esp?'Çevrimiçi':'Çevrimdışı';$('ayarac').disabled=!ok||!sureler;if($('tanit').open)tUyari();ayYaz();for(const x of['gate','yaya']){$(x).disabled=!ok;if(!ok&&$(x).classList.contains('on'))stop()}};
 // panjur ve cam kumandasi (RF)
 const RF='ev/rf/',HARF={yukarı:'y',dur:'d',aşağı:'a'},KELIME={y:'yukarı',d:'dur',a:'aşağı'};
 let kod={},rfVar=false,sahte=false,rfBekle={},T=null,tSaat=0;
-const grupAd=id=>id==='all'?'Tüm panjurlar':id==='verall'?'Tüm camlar':id.startsWith('ver')?names.ver[+id.slice(3)]:names.ev[+id.slice(2)];
+const grupAd=id=>id==='all'?'Tüm panjurlar':id==='verall'?'Tüm camlar':id==='zipall'?'Tüm perdeler':id.startsWith('zip')?names.zip[+id.slice(3)]:id.startsWith('ver')?names.ver[+id.slice(3)]:names.ev[+id.slice(2)];
 const yuvaAd=y=>{const [id,h]=y.split('-');return h==='p'?grupAd(id):grupAd(id)+' · '+KELIME[h]};
-const rfListe=m=>{const p=m.split(';');sahte=p[0]==='sahte';rfVar=true;kod={};for(const x of(p[1]||'').split(',').filter(Boolean)){const [y,mhz]=x.split(':');kod[y]=mhz}if($('tanit').open){tUyari();if(!T)tCiz();else if(T.asama==='bos'&&!T.yuva.endsWith('-p'))tAdim(T.yuva)}};
+const rfListe=m=>{const p=m.split(';');sahte=p[0]==='sahte';rfVar=true;kod={};for(const x of(p[1]||'').split(',').filter(Boolean)){const [y,mhz]=x.split(':');kod[y]=mhz}model();E.draw?.();ayYaz();if($('tanit').open){tUyari();if(!T)tCiz();else if(T.asama==='bos'&&!T.yuva.endsWith('-p'))tAdim(T.yuva)}};
 const rfYolla=(is,yuva,sure,cevap)=>{const id=[...crypto.getRandomValues(new Uint8Array(4))].map(x=>x.toString(16).padStart(2,'0')).join('');rfBekle[id]={cevap,z:setTimeout(()=>{delete rfBekle[id];cevap('yok',[])},sure)};mq.publish(RF+'komut',[id,Date.now(),is,yuva].join(),{qos:0,retain:false});return id};
 const rfCevap=m=>{const [id,c,...ek]=m.split(','),b=rfBekle[id];if(!b)return;clearTimeout(b.z);if(c==='dinliyor'||c==='alindi')b.z=setTimeout(()=>{delete rfBekle[id];b.cevap('yok',[])},25000);else delete rfBekle[id];b.cevap(c,ek)};
 const RFHATA={yok:'Cevap gelmedi. Bağlantıyı kontrol edip tekrar dene.',mesgul:'Başka bir telefon şu anda kumanda tanıtıyor.',bos:'Bu düğme tanıtılmamış.',eski:ANLAM.eski,'saat-yok':ANLAM['saat-yok'],bilinmeyen:ANLAM.bilinmeyen};
@@ -242,21 +263,31 @@ const rfGonder=(id,c,at)=>{const y=id+'-'+HARF[c],ad=grupAd(id);
   if(!bagli||!esp)return say('ESP32 çevrimdışı, komut gönderilmedi');
   if(!rfVar)return say('Karttaki kod henüz panjurları desteklemiyor');
   const cam=id.startsWith('ver'),esli=TG.ver.filter(i=>kod[i+'-p']);
-  if(cam&&(id==='verall'?!esli.length:!kod[id+'-p']))return say(ad+': önce Camları eşleştir');
-  if(!cam&&!kod[y])return say(ad+', '+c+': önce kumandayı tanıt');
-  const yaz=t=>{const ids=id==='all'?names.ev.map((_,i)=>'ev'+i):id==='verall'?esli:[id];ids.forEach(x=>{last[x]=t;$('l-'+x).textContent=t});id.startsWith('ver')?pick():pickEv()};
+  if(cam&&(id==='verall'?!esli.length:!kod[id+'-p']))return say(ad+': önce Ayarlar\'dan eşleştir');
+  if(!cam&&!kod[y])return say(ad+', '+c+': önce Ayarlar\'dan kumandayı tanıt');
+  const yaz=t=>{const ids=id==='all'?names.ev.map((_,i)=>'ev'+i):id==='verall'?esli:id==='zipall'?names.zip.map((_,i)=>'zip'+i):[id];ids.forEach(x=>{last[x]=t});if(!konumVar||c!=='dur'){oynat3(ids,c);mYaz()}/^(ver|zip)/.test(id)?(pick(),konYaz()):pickEv()};
   rfYolla('gonder',y,6000,s=>{if(s==='tamam'){yaz(c+(sahte?' (deneme), ':', ')+at);say(ad+': '+c+(sahte?'. Deneme sinyali, hiçbir şey hareket etmez':' sinyali gönderildi'))}else say(RFHATA[s]||'Bilinmeyen cevap')})};
+let kartB=null;
+const ayYaz=()=>{if($('aya').hidden)return;const ok=bagli&&esp;for(const [g,t] of[['ev','düğme tanıtıldı'],['ver','cam eşleşti'],['zip','düğme tanıtıldı']]){const l=sira(g);$('sy-'+g).textContent=`${l.filter(y=>kod[y]).length} / ${l.length} ${t}`+(sahte?' (deneme)':'')}
+  for(const [g] of GR){$('sn-'+g).textContent=sureS[g]+' sn'}document.querySelectorAll('[data-sn]').forEach(b=>b.disabled=!ok||!konumVar);
+  const f=v=>(v/1000).toFixed(1).replace('.',',')+' sn';$('sy-oto').textContent=sureler?`Aç / Dur ${f(sureler[0])}, yaya ${f(sureler[1])}, iki basış arası ${f(sureler[2])}`:'Kart bağlanınca görünür';
+  $('sy-wifi').textContent=!ok?'Kart çevrimdışı':kartB?`${kartB.a}, sinyal ${kartB.g>-60?'güçlü':kartB.g>-75?'orta':'zayıf'}`:'Karttaki kod ağ bilgisini göndermiyor';
+  $('sy-net').textContent=(!mq?'Giriş gerekli':!bagli?'Bağlanıyor':esp?'Bağlı, kart çevrimiçi':'Bağlı, kart çevrimdışı')+(kartB?`. Kart kodu: Adım ${kartB.v}`:'');konYaz()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sn]');if(!b||b.disabled)return;const g=b.dataset.sg,v=sureS[g]+ +b.dataset.sn;if(v<3||v>90)return;sureS[g]=v;ayYaz();clearTimeout(b.z);clearTimeout(sureZ);sureZ=setTimeout(()=>rfYolla('sure',g+'-'+v,6000,c=>{if(c!=='tamam')say(RFHATA[c]||'Süre kaydedilemedi')}),500)});let sureZ=0;
+$('wifiac').onclick=()=>{$('wifinot').textContent='';$('wifibas').disabled=!bagli||!esp;$('wifi').showModal()};$('wifikapat').onclick=()=>$('wifi').close();
+$('wifibas').onclick=()=>{$('wifibas').disabled=true;$('wifinot').textContent='Gönderiliyor…';rfYolla('wifi','ac',6000,c=>{$('wifinot').textContent=c==='tamam'?'Kurulum açıldı. Şimdi 2. adıma geç.':RFHATA[c]||'Bilinmeyen cevap';if(c!=='tamam')$('wifibas').disabled=!bagli||!esp})};
 const tUyari=()=>{const t=!bagli||!esp?'ESP32 çevrimdışı. Tanıtmak için kart bağlı olmalı.':!rfVar?'Karttaki kod henüz kumanda tanıtmayı desteklemiyor.':sahte?'Deneme modu: sinyaller sahte, hiçbir şey hareket etmez.':'';$('tuyari').textContent=t;$('tuyari').hidden=!t};
-const TG={ev:['ev0','ev1','ev2','ev3','ev4','ev5','all'],ver:['ver0','ver1','ver2','ver3','ver4','ver5','ver6']};let tGrup='ev';
-const sira=()=>tGrup==='ver'?TG.ver.map(i=>i+'-p'):TG[tGrup].flatMap(i=>['y','d','a'].map(h=>i+'-'+h));
-const tCiz=()=>{T=null;clearInterval(tSaat);$('tadim').hidden=true;$('tliste').hidden=false;$('tanith').textContent=tGrup==='ev'?'Panjur kumandası':'Cam eşleştirme';const l=sira();$('tsayi').textContent=tGrup==='ver'?`Kutu, camlara ikinci bir kumanda olarak tanıtılır. Şimdiki kumandan çalışmaya devam eder. ${l.filter(y=>kod[y]).length} / ${l.length} cam eşleşti.`:`Tanıtmak istediğin düğmeye dokun. ${l.filter(y=>kod[y]).length} / ${l.length} tanıtıldı.`;
+const TG={ev:['ev0','ev1','ev2','ev3','ev4','ev5','all'],ver:['ver0','ver1','ver2','ver3','ver4','ver5','ver6'],zip:['zip0','zip1','zip2','zip3','zip4','zip5','zip6','zipall']};let tGrup='ev';
+const hazir=(g,i)=>g==='ver'?!!kod['ver'+i+'-p']:['y','d','a'].every(h=>kod[g+i+'-'+h]);
+const sira=(g=tGrup)=>g==='ver'?TG.ver.map(i=>i+'-p'):TG[g].flatMap(i=>['y','d','a'].map(h=>i+'-'+h));
+const tCiz=()=>{T=null;ayYaz();clearInterval(tSaat);$('tadim').hidden=true;$('tliste').hidden=false;$('tanith').textContent={ev:'Panjur kumandası',ver:'Cam eşleştirme',zip:'Zip kumandası'}[tGrup];const l=sira();$('tsayi').textContent=tGrup==='ver'?`Kutu, camlara ikinci bir kumanda olarak tanıtılır. Şimdiki kumandan çalışmaya devam eder. ${l.filter(y=>kod[y]).length} / ${l.length} cam eşleşti.`:`${tGrup==='ev'?'Ev panjurlarının':'Zip perdelerin (Mosel DC313)'} kumandası. Tanıtmak istediğin düğmeye dokun. ${l.filter(y=>kod[y]).length} / ${l.length} tanıtıldı.`;
   $('tsatir').innerHTML=tGrup==='ver'?l.map(y=>`<div class="ts cs"><b>${esc(yuvaAd(y))}</b><button type="button" class="${kod[y]?'var':''}" data-yuva="${y}">${kod[y]?'Eşleşti':'Eşleştir'}</button></div>`).join(''):TG[tGrup].map(i=>`<div class="ts"><b>${esc(grupAd(i))}</b>${['y','d','a'].map(h=>{const v=kod[i+'-'+h];return `<button type="button" class="${v?'var':''}" data-yuva="${i}-${h}" aria-label="${esc(grupAd(i))} ${KELIME[h]}, ${v?'tanıtıldı':'tanıtılmadı'}">${icon[KELIME[h]]}</button>`}).join('')}</div>`).join('');tUyari()};
 const tYaz=(not,dugme,sn)=>{clearInterval(tSaat);$('tnot').textContent=not;$('tcubuk').hidden=!sn;if(sn){const son=Date.now()+sn*1000,f=()=>{$('tcubuk').firstElementChild.style.transform=`scaleX(${Math.max(0,(son-Date.now())/sn/1000)})`};f();tSaat=setInterval(f,200)}
   $('tdugme').innerHTML=dugme.map(([k,t,c])=>`<button type="button" data-is="${k}" class="${c||''}">${t}</button>`).join('')};
 const tMhz=x=>x.replace('.',',')+' MHz';
 const LIS=['liste','Listeye dön'];
 const UC=[['cy','Yukarı','ana'],['cd','Dur','ana'],['ca','Aşağı','ana']];
-const tCam=()=>kod[T.yuva]?tYaz('Bu cam kutuyla eşleşti.',[...UC,['es','Yeniden eşleştir'],['sil','Eşleşmeyi listeden çıkar','sil'],LIS]):tYaz('1. Camın altı boş olsun.\n2. Kumandanda yalnızca bu camın kanalını seç, "hepsi" kanalı olmasın.\n3. PROG düğmesini cam kısa bir hareket yapana kadar basılı tut.\n4. Hemen ardından Eşleştir düğmesine bas.',[['es','Eşleştir','ana'],LIS]);
+const tCam=()=>kod[T.yuva]?tYaz('Bu cam kutuyla eşleşti.',[...UC,['es','Yeniden eşleştir'],['sil','Eşleşmeyi listeden çıkar','sil'],LIS]):tYaz('1. Camların üstünde el ya da eşya olmasın.\n2. Kumandanda yalnızca bu camın kanalını seç, "hepsi" kanalı olmasın.\n3. PROG düğmesini cam kısa bir hareket yapana kadar basılı tut.\n4. Hemen ardından Eşleştir düğmesine bas.',[['es','Eşleştir','ana'],LIS]);
 const tAdim=y=>{T={yuva:y,asama:'bos'};$('tliste').hidden=true;$('tadim').hidden=false;$('tad').textContent=yuvaAd(y);$('tanit').scrollTop=0;tUyari();if(y.endsWith('-p'))return tCam();
   kod[y]?tYaz(`Tanıtıldı, ${tMhz(kod[y])}.`,[['dene2','Dene','ana'],['tanit','Yeniden tanıt'],['sil','Tanıtmayı sil','sil'],LIS]):tYaz('Kumandayı eline al, kutunun yakınında dur. Tanıt düğmesine bastıktan sonra kumandanın bu düğmesine basacaksın.',[['tanit','Tanıt','ana'],LIS])};
 const tHata=c=>{if(T)T.asama='bos';tYaz(RFHATA[c]||'Bilinmeyen cevap',[['tanit','Tekrar dene','ana'],LIS])};
@@ -296,7 +327,7 @@ try{bilgi=JSON.parse(localStorage.getItem('kumanda'))}catch{}
 const girisAc=t=>{$('gadres').value=bilgi?.adres||$('gadres').value||SUNUCU;$('gsifre').value='';$('girisnot').textContent=t||'';$('girissil').hidden=!bilgi;$('girisgonder').disabled=false;if(!$('giris').open)$('giris').showModal()};
 const baglan=(adres,sifre)=>{
   mq?.end(true);bagli=esp=false;const c=mq=mqtt.connect(window.SUNUCU_TEST||`wss://${adres}:8084/mqtt`,{clientId:'tel-'+Math.random().toString(16).slice(2,10),username:'telefon',password:sifre,reconnectPeriod:3000,connectTimeout:8000,keepalive:20,queueQoSZero:false});
-  c.on('connect',()=>{if(c!==mq)return;bagli=true;c.subscribe([KOK+'cevap',KOK+'durum',KOK+'ayar',RF+'cevap',RF+'liste'],{qos:1});
+  c.on('connect',()=>{if(c!==mq)return;bagli=true;c.subscribe([KOK+'cevap',KOK+'durum',KOK+'ayar',RF+'cevap',RF+'liste',RF+'konum',KOK+'bilgi'],{qos:1});
     if($('giris').open&&$('girisgonder').disabled){bilgi={adres,sifre};try{localStorage.setItem('kumanda',JSON.stringify(bilgi))}catch{}$('giris').close();say('Sunucuya bağlandı')}durumYaz()});
   c.on('close',()=>{if(c!==mq)return;bagli=esp=false;durumYaz()});
   c.on('error',e=>{if(c!==mq||![4,5,134,135].includes(e.code))return;c.end(true);mq=null;bagli=esp=false;durumYaz();girisAc('Şifre kabul edilmedi. Kontrol edip tekrar yaz.')});
@@ -309,11 +340,11 @@ $('girisf').onsubmit=e=>{e.preventDefault();const a=$('gadres').value.trim().toL
   setTimeout(()=>{if(c!==mq||bagli||!$('giris').open)return;c.end(true);mq=null;durumYaz();$('girisgonder').disabled=false;$('girisnot').textContent='Sunucuya ulaşılamadı. İnterneti kontrol et.'},12000)};
 // iPhone arka planda baglantiyi olduruyor: donunce yeniden baglan
 document.addEventListener('visibilitychange',()=>{if(document.hidden)gizli=Date.now();else if(bilgi&&!$('giris').open&&(!bagli||Date.now()-gizli>5000))baglan(bilgi.adres,bilgi.sifre)});
-const gelen=(k,m)=>{m=m.toString();if(k===RF+'liste')return rfListe(m);if(k===RF+'cevap')return rfCevap(m);if(k===KOK+'durum'){esp=m==='cevrimici';return durumYaz()}
+const gelen=(k,m)=>{m=m.toString();if(k===RF+'liste')return rfListe(m);if(k===RF+'konum')return konumAl(m);if(k===KOK+'bilgi'){const [v,g,...a]=m.split(';');kartB={v,g:+g,a:a.join(';')};return ayYaz()}if(k===RF+'cevap')return rfCevap(m);if(k===KOK+'durum'){esp=m==='cevrimici';return durumYaz()}
   if(k===KOK+'ayar'){const v=m.split(',').map(Number);if(v.length===3&&v.every(Number.isFinite)){sureler=v;durumYaz()}return}
   const [id,c]=m.split(',');if(!bekleyen||id!==bekleyen.id)return;clearTimeout(cevapSure);const {at,is}=bekleyen;bekleyen=null;
   if(is==='ayar'){if(c==='kaydedildi'){sureler=[...gonderilen];$('ayar').close();return say('Ayarlar ESP32\'ye kaydedildi')}$('ayarkaydet').disabled=false;$('ayarnot').textContent=ANLAM[c]||'Bilinmeyen cevap';return}
-  if(c==='tamam'){if(is==='uzun')oynat(.25);else if(O.moving){cancelAnimationFrame(kosu);O.moving=false;O.kirli=true;O.draw?.()}else oynat(O.hedef?0:1);kapiSonuc((is==='uzun'?'Yaya geçişi':'Aç / Dur')+' uygulandı, '+at)}else kapiSonuc(ANLAM[c]||'Bilinmeyen cevap')};
+  if(c==='tamam'){if(!konumVar){const p=konum.oto[0],h=hedef.oto[0];if(p!==h)hedef.oto[0]=p;else{hedef.oto[0]=is==='uzun'?.25:h?0:1;if(!hz){hz=performance.now();requestAnimationFrame(yuru)}}ciz();mYaz();konYaz()}kapiSonuc((is==='uzun'?'Yaya geçişi':'Aç / Dur')+' uygulandı, '+at)}else kapiSonuc(ANLAM[c]||'Bilinmeyen cevap')};
 const kapiGonder=(at,is,ek='')=>{if(!bagli||!esp)return say('ESP32 çevrimdışı, komut gönderilmedi');if(bekleyen)return say('Önceki komutun cevabı bekleniyor');
   const id=[...crypto.getRandomValues(new Uint8Array(4))].map(x=>x.toString(16).padStart(2,'0')).join('');bekleyen={id,at,is};$(is==='ayar'?'ayarnot':'gatelast').textContent=is==='ayar'?'Kaydediliyor…':'Gönderildi, cevap bekleniyor…';
   mq.publish(KOK+'komut',id+','+Date.now()+','+is+ek,{qos:0,retain:false});
@@ -327,9 +358,9 @@ $('ayarkapat').onclick=()=>$('ayar').close();
 $('ayarkaydet').onclick=()=>{if(!bagli||!esp){$('ayarnot').textContent='ESP32 çevrimdışı.';return}if(bekleyen)return;$('ayarkaydet').disabled=true;gonderilen=[...taslak];kapiGonder('','ayar',','+taslak.join(','))};
 if(bilgi)baglan(bilgi.adres,bilgi.sifre);else{durumYaz();girisAc()}
 let wait=null;
-const confirmAll=(id,c)=>{wait=[id,c];const v=id==='verall';$('askh').textContent=v?`Tüm camlar ${c} hareket etsin mi?`:'Hepsi kapatılsın mı?';$('askp').textContent=v?'7 cam birden hareket edecek. Camların altında ve yanında kimse olmadığını gör.':'6 panjur sırayla aşağı inecek. Önlerinin boş olduğundan emin ol.';$('yes').textContent=v?'Gönder':'Kapat';$('ask').showModal()};
-const fire=b=>{if(b.dataset.id==='verall'&&b.dataset.c!=='dur')return confirmAll('verall',b.dataset.c);send(b.id==='gate'||b.id==='yaya'?'gate':b.dataset.id,b.dataset.c);if(b.closest('#ver'))pick();else if(b.closest('#ev'))pickEv()};
-document.addEventListener('click',e=>{const b=e.target.closest('.tap');if(!b)return;if(b.dataset.id==='all'&&b.dataset.c==='aşağı')return confirmAll('all','aşağı');fire(b)});
+const confirmAll=(id,c)=>{wait=[id,c];if(id==='zipall'){$('askh').textContent='Tüm perdeler insin mi?';$('askp').textContent='7 zip perde birden aşağı inecek. Önlerinin boş olduğundan emin ol.';$('yes').textContent='İndir';return $('ask').showModal()}const v=id==='verall';$('askh').textContent=v?`Tüm camlar ${c} hareket etsin mi?`:'Hepsi kapatılsın mı?';$('askp').textContent=v?'7 cam birden hareket edecek. Camların üstünde el ya da eşya, yanında kimse olmadığını gör.':'6 panjur sırayla aşağı inecek. Önlerinin boş olduğundan emin ol.';$('yes').textContent=v?'Gönder':'Kapat';$('ask').showModal()};
+const fire=b=>{if(b.dataset.id==='verall'&&b.dataset.c!=='dur')return confirmAll('verall',b.dataset.c);send(b.id==='gate'||b.id==='yaya'?'gate':b.dataset.id,b.dataset.c);if(b.closest('#ver')){pick();konYaz()}else if(b.closest('#ev'))pickEv()};
+document.addEventListener('click',e=>{const b=e.target.closest('.tap');if(!b)return;if(['all','zipall'].includes(b.dataset.id)&&b.dataset.c==='aşağı')return confirmAll(b.dataset.id,'aşağı');fire(b)});
 const stop=()=>{clearTimeout(timer);document.querySelectorAll('.hold.on').forEach(b=>b.classList.remove('on'))};
 const hold=b=>{stop();b.classList.add('on');timer=setTimeout(()=>{stop();fire(b)},1000)};
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.hold');if(b&&e.button===0)hold(b)});
@@ -347,7 +378,6 @@ const ilkAci=[yaw,pitch,mag];
 const glass=[[[-6,3.2],[-4.2,3.2]],[[-6,-.9],[-6,3.2]],[[-6,-5],[-6,-.9]],[[-6,-5],[-2,-5]],[[-2,-5],[2,-5]],[[2,-5],[6,-5]],[[6,-5],[6,-1]]];
 const doors=[[[-4.2,3.2],[-2.8,3.2]],[[-.5,1],[1.3,1]],[[6,-1],[6,0]]];
 const solid=[[[-2.8,3.2],[-2.8,1]],[[-2.8,1],[-.5,1]],[[1.3,1],[6,1]],[[6,0],[6,1]]];
-const keep=()=>{try{localStorage.setItem('ev-veranda3',JSON.stringify(map))}catch{}};
 const P=.62,cp=Math.cos(P),sp=Math.sin(P);
 const pr=([x,y,z])=>{z+=.9;const c=Math.cos(yaw),q=Math.sin(yaw),X=x*c+z*q,Z=z*c-x*q,Y=y-1,d=20-(Z*cp+Y*sp),k=400/d;return[180+X*k,150-(Y*cp-Z*sp)*k,d]};
 const pts=v=>v.map(p=>p.slice(0,2).map(n=>n.toFixed(1)).join()).join(' ');
@@ -362,7 +392,19 @@ const pinch=(el,get,set)=>{
   el.addEventListener('gesturestart',e=>e.preventDefault());
 };
 pinch($('stage'),()=>mag,v=>{mag=v;view()});pinch($('stageev'),()=>E.mag,v=>{E.mag=v;E.draw?.()});
-let real=null,hitPane=null;
+let real=null,hitPane=null,golge=null;
+// 0: yukarida, 1: asagida. Son komuta gore tahmin.
+const GR=[['ver',7],['zip',7],['ev',6],['oto',1]],konum={},hedef={},sureS={ver:15,zip:15,ev:20,oto:20};for(const [g,n] of GR){konum[g]=Array(n).fill(0);hedef[g]=Array(n).fill(0)}const parca=x=>{const m=/^(ver|zip|ev|oto)(\d)$/.exec(x);return[m[1],+m[2]]},ciz=()=>{real?.();E.draw?.();if(typeof O!=='undefined'){O.open=konum.oto[0];O.moving=konum.oto[0]!==hedef.oto[0];O.kirli=true;O.draw?.()}};let hz=0,konumVar=false;
+const yuru=t=>{const ms=Math.max(0,t-hz);hz=t;let var_=false;for(const [g] of GR)konum[g].forEach((p,i)=>{const h=hedef[g][i],d=ms/1000/sureS[g];if(p===h)return;konum[g][i]=p<h?Math.min(h,p+d):Math.max(h,p-d);var_=true});konYaz();if(!var_){hz=0;golge?.();ciz();mYaz();return}ciz();requestAnimationFrame(yuru)};
+const konumAl=m=>{const [ts,a,b,c,d2,l]=m.split(';'),p=(l||'').split(',').map(x=>x.split('>').map(Number));if(p.length!==21||p.some(x=>x.length!==2||!x.every(Number.isFinite)))return;
+  konumVar=true;sureS.ver=+a||15;sureS.zip=+b||15;sureS.ev=+c||20;sureS.oto=+d2||20;const gec=+ts?Math.max(0,Date.now()-ts)/1000:0;
+  p.forEach(([k,h],i)=>{const g=i<7?'ver':i<14?'zip':i<20?'ev':'oto',j=i<14?i%7:i<20?i-14:0,d=gec/sureS[g];k/=1000;h/=1000;konum[g][j]=k<h?Math.min(h,k+d):Math.max(h,k-d);hedef[g][j]=h});
+  ciz();konYaz();mYaz();ayYaz();if(!hz){hz=performance.now();requestAnimationFrame(yuru)}};
+const AD={ver:['kapalı','açık'],zip:['yukarıda','inik'],ev:['yukarıda','inik'],oto:['kapalı','açık']};
+const konAd=(g,i)=>{const p=konum[g][i],h=hedef[g][i],y=Math.round(p*100);if(p!==h)return g==='oto'?(h>p?'açılıyor':'kapanıyor')+', %'+y:(h>p?'iniyor':'kalkıyor')+', %'+y;return p===0?AD[g][0]:p===1?AD[g][1]:g==='oto'?`%${y} açık`:`%${y} inik`};
+const konYaz=()=>{for(const [id,g,i] of[['kon',kat,sel],['konev','ev',E.sel],['konoto','oto',0]]){const e=$(id);if(e)e.textContent='Tahmini konum: '+konAd(g,i)}
+  if(!$('aya').hidden)for(const [g] of GR)if(g!=='oto')konum[g].forEach((_,i)=>{const e=$('k-'+g+i);if(e)e.textContent=konAd(g,i)})};
+const oynat3=(ids,c)=>{for(const x of ids){const [g,i]=parca(x);hedef[g][i]=c==='dur'?konum[g][i]:c==='aşağı'?1:0;if(matchMedia('(prefers-reduced-motion: reduce)').matches)konum[g][i]=hedef[g][i]}ciz();if(!hz){hz=performance.now();requestAnimationFrame(yuru)}};
 function view(){
   if(real)return real();
   const out=[],tags=[],flat=(v,f)=>`<polygon points="${pts(v.map(pr))}" fill="${f}"/>`;
@@ -379,21 +421,27 @@ function view(){
     add([q(0,0),q(1,0),q(1,H),q(0,H)],on?'#ffc83d':'#bfe6ee',`fill-opacity="${on?.8:.45}" data-p="${i}"`);
     for(const y of[.08,.95,1.75])line(q(.03,y),q(.97,y),2.2,'#9a4a2a');
     line(q(0,0),q(0,H),5);line(q(1,0),q(1,H),5);line(q(0,H),q(1,H),6);
-    const c=pr(q(.5,1.35)),m=map[i];
+    const c=pr(q(.5,1.35)),m=hazir(kat,i);
     tags.push([c[2],`<g data-p="${i}"><circle data-p="${i}" cx="${c[0]}" cy="${c[1]}" r="12" fill="${m?'#12424b':'#fff'}" stroke="#12424b" stroke-width="1.5"/><text x="${c[0]}" y="${c[1]}" fill="${m?'#fff':'#12424b'}">${i+1}</text></g>`]);
   });
   $('scene').innerHTML=h+[out,tags].map(l=>l.sort((a,b)=>b[0]-a[0]).map(o=>o[1]).join('')).join('');
 }
 function pick(){
-  const n=map[sel]||0,id='ver'+sel,k=keys(names.ver[sel],id,true);
-  $('pick').innerHTML=`<h3>${esc(names.ver[sel])}</h3><small class="note">${n?(last[id]||'Henüz komut yok'):'Önce kumandadaki kanalını seç'}</small><label for="chan">Kumanda kanalı<select id="chan"><option value="">Seçilmedi</option>${[1,2,3,4,5,6,7].map(c=>`<option value="${c}" ${c===n?'selected':''}>${c}</option>`).join('')}</select></label><div class="keys">${n?k:k.replace(/<button/g,'<button disabled')}</div>`;
+  const id=kat+sel;$('pick').innerHTML=`<h3>${esc(names[kat][sel])}</h3><p id="kon" style="margin:2px 0 0;font-weight:600"></p><small class="note">${last[id]||'Bu telefondan komut verilmedi'}</small><div class="keys" style="margin-top:10px">${keys(names[kat][sel],id,kat==='ver')}</div>`;
 }
-const model=()=>{view();pick()};
-document.addEventListener('change',e=>{
-  if(e.target.id!=='chan')return;
-  const n=+e.target.value;for(const k in map)if(map[k]===n)delete map[k];if(n)map[sel]=n;else delete map[sel];
-  keep();model();draw('ver');$('chan').focus();
-});
+const mYaz=()=>{const a=hedef[kat].every(x=>x===1);$('mtek').textContent='Modelde '+(hedef[kat][sel]===1?'kaldır':'indir');$('mhep').textContent='Modelde hepsini '+(a?'kaldır':'indir');$('etek').textContent='Modelde '+(hedef.ev[E.sel]===1?'kaldır':'indir');$('ehep').textContent='Modelde hepsini '+(hedef.ev.every(x=>x===1)?'kaldır':'indir');$('oynat').textContent=hedef.oto[0]?'Modeli kapat':'Modeli aç'};
+const duzelt=(id,ids,c)=>{if(konumVar&&bagli&&esp)return rfYolla('konum',id+'-'+HARF[c],6000,s=>{if(s==='tamam'){for(const x of ids){const [g,i]=parca(x);konum[g][i]=hedef[g][i]=c==='aşağı'?1:0}ciz();mYaz();konYaz()}say(s==='tamam'?'Konum kaydı düzeltildi, sinyal gönderilmedi':RFHATA[s]||'Bilinmeyen cevap')});
+  oynat3(ids,c);mYaz();say('Yalnızca bu ekranda oynadı, sinyal gönderilmedi')};
+$('mtek').onclick=()=>duzelt(kat+sel,[kat+sel],hedef[kat][sel]===1?'yukarı':'aşağı');
+$('etek').onclick=()=>duzelt('ev'+E.sel,['ev'+E.sel],hedef.ev[E.sel]===1?'yukarı':'aşağı');
+$('ehep').onclick=()=>duzelt('all',[0,1,2,3,4,5].map(i=>'ev'+i),hedef.ev.every(x=>x===1)?'yukarı':'aşağı');
+$('mhep').onclick=()=>duzelt(kat+'all',[0,1,2,3,4,5,6].map(i=>kat+i),hedef[kat].every(x=>x===1)?'yukarı':'aşağı');
+function model(){view();pick();mYaz();konYaz()}
+const KAT={
+  ver:{tum:'Tüm camlar',dok:'Cama dokun.',not:'Yukarı ve aşağı için 1 saniye basılı tut. Camların üstünde el ya da eşya olmasın. Aşağı: üst iki dilim alt dilimin hizasına iner. Konum, uygulamadan verilen komutlara göre tahmindir. Kumandayla oynattıysan "Modelde" düğmeleriyle düzelt. ',tanit:'Camları eşleştir'},
+  zip:{tum:'Tüm perdeler',dok:'Perdeye dokun.',not:'Aşağı: sineklik alt camın üst kenarına kadar iner. Konum, uygulamadan verilen komutlara göre tahmindir. Kumandayla oynattıysan "Modelde" düğmeleriyle düzelt.',tanit:'Zip kumandasını tanıt'}};
+const katSec=k=>{stop();kat=k;const x=KAT[k];document.querySelectorAll('[data-kat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kat===k));$('vertum').textContent=x.tum;$('verkeys').innerHTML=keys(x.tum,k+'all',k==='ver');$('vernot').textContent=x.not;$('turnnot').textContent=x.dok+' Kaydır: döner, açı değişir. İki parmak: yakınlaşır.';model()};
+document.querySelectorAll('[data-kat]').forEach(b=>b.onclick=()=>katSec(b.dataset.kat));
 const step=d=>{sel=(sel+d+7)%7;model()};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 {let x0=null,y0=0,v0=0,e0=0,moved=false;const sc=$('stage');
@@ -401,7 +449,7 @@ sc.addEventListener('pointerdown',e=>{x0=e.clientX;v0=e.clientY;y0=yaw;e0=pitch;
 sc.addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0,u=e.clientY-v0;if(Math.hypot(d,u)>6)moved=true;if(moved){yaw=y0+d*.008;pitch=Math.max(.06,Math.min(1.5,e0+u*.007));view()}});
 sc.addEventListener('pointerup',e=>{if(x0!==null&&!moved){const t=document.elementFromPoint(e.clientX,e.clientY)?.dataset?.p??hitPane?.(e.clientX,e.clientY);if(t!==undefined){sel=+t;model()}}x0=null});
 sc.addEventListener('pointercancel',()=>x0=null)}
-model();
+katSec('ver');
 function kit(stage,span){
   const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z);
   const rd=new T.WebGLRenderer({antialias:true,alpha:true});
@@ -431,7 +479,7 @@ function kit(stage,span){
   const tag=(el,p)=>{const e=document.createElement(el);e.setAttribute('aria-hidden','true');stage.append(e);return{e,p}};
   return{T,V,rd,sc,cam,R,tex,grain,M,wood,dark,siding,floor,stone,steel,put,bar,tag};
 }
-function verandaParts({T,sc,R,tex,M,wood,dark,siding,steel,put,bar},glass,doors,solid,at,turn,pot,col,cw=.84,sb=1.15){
+function verandaParts({T,sc,R,tex,M,wood,dark,siding,steel,put,bar},glass,doors,solid,at,turn,pot,col,cw=.84,sb=1.15,mov=null){
   const seen={},post=(x,z,h=H,mat=wood,w=.17)=>{const k=x+','+z;if(seen[k])return;seen[k]=1;bar([x,0,z],[x,h,z],w,w,mat)};
   const shine=new T.MeshBasicMaterial({map:tex(512,256,(g,w,h)=>{g.clearRect(0,0,w,h);g.transform(1,0,-.55,1,0,0);for(const [x,d,a] of[[150,90,.34],[262,22,.26],[430,130,.22]]){const k=g.createLinearGradient(x,0,x+d,0);k.addColorStop(0,`rgba(255,255,255,${a})`);k.addColorStop(1,`rgba(255,255,255,${a*.25})`);g.fillStyle=k;g.fillRect(x,0,d,h)}}),transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false});
   const pane=[];
@@ -439,6 +487,15 @@ function verandaParts({T,sc,R,tex,M,wood,dark,siding,steel,put,bar},glass,doors,
     post(ax,az);post(bx,bz);
     const len=Math.hypot(bx-ax,bz-az),q=(t,y)=>[ax+(bx-ax)*t,y,az+(bz-az)*t],e=.1/len;
     bar(q(-.02,H+.08),q(1.02,H+.08),.2,.22,wood);bar(q(e,.05),q(1-e,.05),.1,.12,wood);
+    if(mov){
+      for(const t of[e*1.4,1-e*1.4])bar(q(t,.1),q(t,H),.12,.06,dark);
+      const g=new T.MeshPhysicalMaterial({color:'#a9cdd3',transparent:true,opacity:.3,roughness:.03,metalness:0,envMapIntensity:1.5,side:T.DoubleSide,depthWrite:false,emissive:'#ffb300',emissiveIntensity:0}),ry=Math.atan2(-(bz-az),bx-ax),w=len-.26,h=(H-.1)/3;
+      const hit=put(new T.PlaneGeometry(len-.2,H-.1),g,(ax+bx)/2,H/2+.05,(az+bz)/2,false);hit.visible=false;hit.rotation.y=ry;hit.userData.i=i;pane.push(hit);
+      mov[i]=[0,1,2].map(n=>{const G=new T.Group();G.position.set((ax+bx)/2,.1+h*n,(az+bz)/2);G.rotation.y=ry;const z=(n-1)*.045;
+        for(const y of[.03,h-.03]){const b=put(new T.BoxGeometry(w,.06,.035),wood,0,y,z);G.add(b)}
+        const p=put(new T.PlaneGeometry(w,h-.06),g,0,h/2,z,false);p.receiveShadow=false;G.add(p);
+        const sh=put(new T.PlaneGeometry(w,h-.06),shine,0,h/2,z,false);sh.receiveShadow=false;sh.renderOrder=2;G.add(sh);sc.add(G);return{G,y:.1+h*n,h:h*n}});
+      return}
     for(const y of[.86,.93,1.68,1.75])bar(q(e,y),q(1-e,y),.045,y%1<.8&&y!==.86?.05:.07,wood);
     for(const t of[e*1.4,1-e*1.4]){bar(q(t,.1),q(t,H),.035,.06,dark)}
     const g=new T.MeshPhysicalMaterial({color:'#a9cdd3',transparent:true,opacity:.3,roughness:.03,metalness:0,envMapIntensity:1.5,side:T.DoubleSide,depthWrite:false,emissive:'#ffb300',emissiveIntensity:0});
@@ -478,29 +535,45 @@ function verandaParts({T,sc,R,tex,M,wood,dark,siding,steel,put,bar},glass,doors,
   {const m=wood.clone();m.transparent=true;m.opacity=.5;m.depthWrite=false;const c=put(new T.BoxGeometry(H+.1,cw,cw),m,col[0],H/2+.05,col[1]);c.rotation.z=Math.PI/2;c.renderOrder=3;for(const y of[.08,H])put(new T.BoxGeometry(cw+.12,.14,cw+.12),m,col[0],y,col[1],false).renderOrder=3}
   return{pane,walls};
 }
+function zipParts(k,glass,ic){
+  const {T,put}=k,alt=.1+(H-.1)/3,kasa=k.M({color:'#2f3335',roughness:.6});return glass.map(([[ax,az],[bx,bz]],i)=>{
+    const len=Math.hypot(bx-ax,bz-az),mx=(ax+bx)/2,mz=(az+bz)/2;let nx=-(bz-az)/len,nz=(bx-ax)/len;if(nx*(mx-ic[0])+nz*(mz-ic[1])<0){nx=-nx;nz=-nz}
+    const o=.1,p=(t,y)=>[ax+(bx-ax)*t+nx*o,y,az+(bz-az)*t+nz*o],e=.1/len;
+    for(const t of[e,1-e])k.bar(p(t,alt),p(t,H),.04,.05,kasa);
+    const m=put(new T.PlaneGeometry(len-.16,1),new T.MeshStandardMaterial({color:'#4a5254',transparent:true,opacity:.62,roughness:.95,side:T.DoubleSide,emissive:'#ffb300',emissiveIntensity:0}),mx+nx*o,H/2-.03,mz+nz*o,false);m.rotation.y=Math.atan2(-(bz-az),bx-ax);m.userData.i=i;m.renderOrder=4;
+    const a=put(new T.BoxGeometry(len-.17,.07,.13),kasa,0,.09,0,false);a.position.set(mx+nx*o,.09,mz+nz*o);a.rotation.y=m.rotation.y;
+    const v=put(new T.PlaneGeometry(len-.2,H-.1),m.material,mx+nx*o,H/2,mz+nz*o,false);v.visible=false;v.rotation.y=m.rotation.y;v.userData.i=i;return{m,a,v}});
+}
+function verCiz(dilim,zips,sec3){
+  const alt=.1+(H-.1)/3;
+    dilim.forEach((d,i)=>d.forEach(o=>{o.G.position.y=o.y-o.h*konum.ver[i]}));
+    zips.forEach(({m,a},i)=>{const on=sec3&&i===sel;const p=konum.zip[i],y=H,b=y-Math.max(.02,p*(y-alt-.03));m.visible=p>0;m.scale.y=y-b;m.position.y=(y+b)/2;a.visible=p>0;a.position.y=b;const iki=kat==='zip'&&on;m.material.opacity=sec3&&kat!=='zip'?.35:.62;m.material.color.set(iki?'#ffbe2e':'#4a5254');m.material.emissiveIntensity=iki?.3:0});
+}
 function build3(){
   const stage=$('stage'),k=kit(stage,11.5),{T,V,rd,sc,cam,floor,stone,put,tag}=k;
   const plan=(k,e)=>{const g=new T.Shape();[[-6-e,5+e],[6+e,5+e],[6+e,-1-e],[-2.8+e,-1-e],[-2.8+e,-3.2-e],[-6-e,-3.2-e]].forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));const m=put(new T.ExtrudeGeometry(g,{depth:k,bevelEnabled:false}),stone,0,0,0);m.rotation.x=-Math.PI/2;return m};
   plan(.17,.28).position.y=-.36;plan(.17,.1).position.y=-.19;
   const fl=plan(.02,.02);fl.material=[floor,stone];fl.position.y=-.02;
-  const{pane,walls}=verandaParts(k,glass,doors,solid,[5.3,.3],-2.356,[5.45,-4.5],[-2.5,-3]);
+  const dilim=[],alt=.1+(H-.1)/3;const{pane,walls}=verandaParts(k,glass,doors,solid,[5.3,.3],-2.356,[5.45,-4.5],[-2.5,-3],.84,1.15,dilim);
   const nums=glass.map(([[ax,az],[bx,bz]],i)=>{const t=tag('b',V((ax+bx)/2,1.32,(az+bz)/2));t.e.dataset.p=i;t.e.textContent=i+1;return t});
+  const zips=zipParts(k,glass,[-3,-1.5]);
   let raf=0;
   const paint=()=>{raf=0;const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
     const s=rd.getSize(new T.Vector2());if(s.x!==w||s.y!==h){rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
     const dist=25*Math.max(1,1.25/cam.aspect)/mag,el=pitch;cam.position.set(-Math.sin(yaw)*Math.cos(el)*dist,Math.sin(el)*dist,-.9+Math.cos(yaw)*Math.cos(el)*dist);cam.lookAt(0,.1,-.9);cam.updateMatrixWorld();
-    pane.forEach((m,i)=>{const on=i===sel;m.material.color.set(on?'#ffbe2e':'#a9cdd3');m.material.opacity=on?.6:.3;m.material.emissiveIntensity=on?.35:0;nums[i].e.className=(map[i]?'set ':'')+(on?'sel':'')});
+    verCiz(dilim,zips,true);
+    pane.forEach((m,i)=>{const on=kat==='ver'&&i===sel,sec=i===sel;m.material.color.set(on?'#ffbe2e':'#a9cdd3');m.material.opacity=on?.6:.3;m.material.emissiveIntensity=on?.35:0;nums[i].e.className=(hazir(kat,i)?'set ':'')+(sec?'sel':'')});
     walls.forEach(({m,n})=>{const near=-Math.sin(yaw)*n[0]+Math.cos(yaw)*n[1]>.02;m.transparent=near;m.opacity=near?.2:1;m.depthWrite=!near;m.needsUpdate=true});
     for(const t of nums){const v=t.p.clone().project(cam);t.e.style.transform=`translate(${((v.x+1)*w/2).toFixed(1)}px,${((1-v.y)*h/2).toFixed(1)}px)`;t.e.style.zIndex=Math.round((1-v.z)*1e5)}
     rd.render(sc,cam)};
   const ask=()=>{raf=raf||requestAnimationFrame(paint)};
   const ray=new T.Raycaster();
-  hitPane=(x,y)=>{const b=rd.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((x-b.left)/b.width*2-1,1-(y-b.top)/b.height*2),cam);return ray.intersectObjects(pane)[0]?.object.userData.i};
+  hitPane=(x,y)=>{const b=rd.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((x-b.left)/b.width*2-1,1-(y-b.top)/b.height*2),cam);return ray.intersectObjects(kat==='zip'?zips.map(z=>z.v):pane)[0]?.object.userData.i};
   rd.shadowMap.needsUpdate=true;
   rd.domElement.addEventListener('webglcontextrestored',()=>{rd.shadowMap.needsUpdate=true;ask()});
   stage.prepend(rd.domElement);$('scene').style.visibility='hidden';$('scene').innerHTML='';
   const size3=new ResizeObserver(ask);size3.observe(stage);
-  real=ask;ask();
+  golge=()=>{rd.shadowMap.needsUpdate=true;ask();E.golge?.()};real=ask;ask();
 }
 const shutters=[[122,25,166,25,0,-1],[35,188,35,227,-1,0],[35,286,35,322,-1,0],[206,560,258,560,0,1],[345,452,345,488,1,0],[337,164,337,207,1,0]],toFloor=[3];
 const rooms=[['Mutfak',80,382,345,560,3,1],['Oda 1',35,257,165,374,2,0],['Çocuk odası',35,152,165,257,1,0],['Ebeveyn odası',90,25,232,152,0,0,158,112],['Ebeveyn WC',232,25,287,127,,1,264,70],['Misafir odası',232,130,337,240,5,0],['Banyo',232,240,322,333,,1],['Balkon',35,25,90,152,,1,42,42]];
@@ -549,10 +622,11 @@ function buildEv(){
     for(const [dis,p,q] of KIR){const w=t=>[X(t[0]),hy(t[2])+(dis?0:-.012),Z(t[1])];roofed(bar(w(p),w(q),dis?.12:.05,dis?.2:.1,dis?cap:dere));if(dis&&p[2]>0)roofed(put(new T.SphereGeometry(.105,12,8),cap,...w(p)))}}
   const brick=M({color:'#9d5b43',roughness:.9});roofed(put(new T.BoxGeometry(.8,2.1,.8),brick,X(99),EH+2,Z(350)));roofed(put(new T.BoxGeometry(1,.14,1),stone,X(99),EH+3.1,Z(350)));
   const slat=tex(512,256,(g,w,h)=>{grain('#a8683a','#6b3a1b','#d79a63')(g,w,h);for(let y=0;y<8;y++){for(let x=0;x<3;x++){g.fillStyle=`rgba(${R()<.5?'60,25,8':'255,214,160'},${R()*.16})`;g.fillRect((x+(y%2)*.45)*w/2.6,y*32,w/2.6,32)}const k=g.createLinearGradient(0,y*32,0,y*32+32);k.addColorStop(0,'#fff5');k.addColorStop(.25,'#fff1');k.addColorStop(.75,'#0002');k.addColorStop(.88,'#000b');k.addColorStop(1,'#000d');g.fillStyle=k;g.fillRect(0,y*32,w,32)}});
+  const vDil=[];let vZip=[];
   const shut=shutters.map(([a0,b0,a1,b1,nx,nz],i)=>{
     const w=Math.hypot(a1-a0,b1-b0)*K,low=toFloor.includes(i),h=low?2.2:1.3,G=new T.Group(),B=(x,y,z,m,px,py,pz)=>{const o=put(new T.BoxGeometry(x,y,z),m,px,py,pz);G.add(o);return o};
     const t=slat.clone();t.repeat.set(w/1.2,h/.24);t.needsUpdate=true;const m=M({map:t,roughness:.5,emissive:'#ffae00',emissiveIntensity:0});
-    const p=B(w,h,.05,m,0,h/2+.12,.05);p.userData.i=i;
+    const p=B(w,h,.05,m,0,h/2+.12,.05);p.userData.i=i;const v=put(new T.PlaneGeometry(w,h),m,0,h/2+.12,.08,false);v.visible=false;v.userData={i,hep:1};G.add(v);
     for(const s of[-1,1])B(.09,h+.05,.14,dark,s*(w/2+.045),h/2+.12,.06);
     B(w+.24,.26,.26,wood,0,h+.24,.1);B(w+.3,.07,.24,stone,0,.08,.1);
     {const y0=.12,F=(x,y,z,px,py,pz,m=wood)=>B(x,y,z,m,px,py,pz-.1);
@@ -561,14 +635,14 @@ function buildEv(){
       if(low)F(w-.1,.4,.05,0,y0+.25,-.03);else F(w+.26,.045,.24,0,y0-.01,-.2);
       F(.03,.14,.03,.07,y0+h*.48,-.1,steel);
       const g=put(new T.PlaneGeometry(w-.1,h-.1),new T.MeshPhysicalMaterial({color:'#bcd8dc',transparent:true,opacity:.22,roughness:.04,side:T.DoubleSide,depthWrite:false,envMapIntensity:.8}),0,y0+h/2,-.13,false);g.userData.i=i;G.add(g)}
-    G.position.set(X((a0+a1)/2)+nx*.1,low?0:.9,Z((b0+b1)/2)+nz*.1);G.rotation.y=Math.atan2(nx,nz);sc.add(G);return{m,p,n:[nx,nz]}});
+    G.position.set(X((a0+a1)/2)+nx*.1,low?0:.9,Z((b0+b1)/2)+nz*.1);G.rotation.y=Math.atan2(nx,nz);sc.add(G);return{m,p,h,n:[nx,nz]}});
   {const L=[[-53,374],[80,374],[80,560],[155,560],[155,640],[-53,640]];poly([[-57,370],[80,370],[80,560],[159,560],[159,644],[-57,644]],0,1.17,temel,-1.2);poly([[-60,367],[80,367],[80,560],[162,560],[162,647],[-60,647]],0,.07,harpus,-.08);poly(L,0,.02,floor,0);
   // somine tarafi kapisi: 2 basamak; diger veranda kapisi: 1 m hafif egim
   for(const [k,y] of[[0,-.15],[1,-.3]]){const o=put(new T.BoxGeometry(1.18,.9,.36),temel,X(14),y-.49,Z(367)-.18-k*.35);const b=put(new T.BoxGeometry(1.24,.05,.4),harpus,X(14),y-.025,Z(367)-.19-k*.35)}
   {const g=new T.Shape(),w=1.16;g.moveTo(0,0);g.lineTo(1,-.115);g.lineTo(1,-.6);g.lineTo(0,-.6);g.closePath();const o=put(new T.ExtrudeGeometry(g,{depth:w,bevelEnabled:false}),harpus,X(161.5),0,Z(577.5)-w/2)}
   const g=(...v)=>[[X(v[0]),Z(v[1])],[X(v[2]),Z(v[3])]];
-  const vp=verandaParts(kk,[g(155,640,155,595),g(51,640,155,640),g(-53,640,51,640),g(-53,640,-53,551),g(-53,551,-53,463),g(-53,463,-53,374),g(-53,374,3,374)],[g(155,595,155,560),g(3,374,35,374),g(80,490,80,528)],[g(35,374,80,374),g(80,374,80,490),g(80,528,80,560),g(80,560,155,560)],[X(53),Z(401)],-.785,[X(-41),Z(386)],[X(-9),Z(562)],.6,.95);
-  vp.pane.forEach(m=>m.userData.i='ver');
+  const vCam=[g(155,640,155,595),g(51,640,155,640),g(-53,640,51,640),g(-53,640,-53,551),g(-53,551,-53,463),g(-53,463,-53,374),g(-53,374,3,374)],vp=verandaParts(kk,vCam,[g(155,595,155,560),g(3,374,35,374),g(80,490,80,528)],[g(35,374,80,374),g(80,374,80,490),g(80,528,80,560),g(80,560,155,560)],[X(53),Z(401)],-.785,[X(-41),Z(386)],[X(-9),Z(562)],.6,.95,vDil);vZip=zipParts(kk,vCam,[X(20),Z(585)]);
+  vp.pane.forEach(m=>{m.userData.i='ver';m.userData.hep=1});vDil.flat().forEach(o=>o.G.children.forEach(m=>m.userData.i='ver'));vZip.forEach(z=>{for(const q of['m','a','v'])z[q].userData.i='ver'});
   const y0=H+.2,y1=y0+.6,A0=-63,A1=29,B0=650,B1=558,
     sheet=(pts,uv,m,dy=0)=>{const pos=[],u=[];for(let i=1;i<pts.length-1;i++)for(const q of[pts[0],pts[i],pts[i+1]]){pos.push(X(q[0]),q[2]+dy,Z(q[1]));u.push(...uv(q))}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.computeVertexNormals();return roofed(put(g,m,0,0,0))};
   const lamb=M({map:siding.map.clone(),roughness:.5,side:T.DoubleSide});lamb.map.repeat.set(1,1);lamb.map.needsUpdate=true;
@@ -643,28 +717,22 @@ function buildEv(){
     const openNow=E.o>.5;if(shown!==openNow){shown=openNow;top.forEach(o=>o.visible=!openNow);rd.shadowMap.needsUpdate=true}
     gk.G.position.x=O.open*gk.yol;gk.pin.rotation.z=-O.open*gk.yol/gk.rP;gk.flas.emissiveIntensity=O.moving&&(performance.now()/350|0)%2?2.6:.15;if(E.sonAcik!==O.open){E.sonAcik=O.open;rd.shadowMap.needsUpdate=true}
     const y=E.yaw,z=E.z,far=(41+7*E.o)*Math.max(1,1.25/cam.aspect),dist=(far+(6-far)*z)/E.mag,el=Math.max(.06,Math.min(1.5,(.4+.8*E.o)*(1-z)+.16*z+E.tilt)),c=E.at||[0,0],cx=c[0]*z+X(232)*(1-z),cz=c[1]*z+Z(405)*(1-z),cy=.6+.65*z;cam.position.set(cx-Math.sin(y)*Math.cos(el)*dist,cy+Math.sin(el)*dist,cz+Math.cos(y)*Math.cos(el)*dist);cam.lookAt(cx,cy,cz);cam.updateMatrixWorld();
-    shut.forEach((o,i)=>{const on=i===E.sel;o.m.emissiveIntensity=on?.2*(1-E.z)+.02:0;o.m.color.set(on&&E.z<.5?'#ffd873':'#fff');nums[i].e.className=(E.map[i]?'set ':'')+(on?'sel':'');nums[i].e.style.opacity=-Math.sin(y)*o.n[0]+Math.cos(y)*o.n[1]>.03||E.o>.5&&E.z<.5?1:.4*(1-E.z)});
+    verCiz(vDil,vZip,false);
+    shut.forEach((o,i)=>{const on=i===E.sel,k=Math.max(.05,konum.ev[i]);o.p.scale.y=k;o.p.position.y=.12+o.h-o.h*k/2;o.m.map.repeat.y=o.h/.24*k;o.m.emissiveIntensity=on?.2*(1-E.z)+.02:0;o.m.color.set(on&&E.z<.5?'#ffd873':'#fff');nums[i].e.className=(hazir('ev',i)?'set ':'')+(on?'sel':'');nums[i].e.style.opacity=-Math.sin(y)*o.n[0]+Math.cos(y)*o.n[1]>.03||E.o>.5&&E.z<.5?1:.4*(1-E.z)});
     slabs.forEach(({m},k)=>{const i=rooms[k][5];m.emissiveIntensity=i===E.sel||(k===0&&E.sel===4)?.28:0});ver.e.style.visibility=E.names?'':'hidden';plates.forEach(t=>t.e.style.opacity=E.names&&openNow&&E.z<.5?Math.max(0,Math.min(1,(el-.6)*5)):0);
     shutters.forEach(([,,,,nx,nz],k)=>{const c=E.pos?E.pos(k):[0,0],d=.3+1.1*E.o*(1-E.z);if(E.pos)nums[k].p.set(c[0]+nx*d,toFloor.includes(k)?1.25:1.65,c[1]+nz*d)});
     for(const t of[...nums,ver,...plates]){const v=t.p.clone().project(cam);t.e.style.transform=`translate(${((v.x+1)*w/2).toFixed(1)}px,${((1-v.y)*h/2).toFixed(1)}px)`+(t.c||'');t.e.style.zIndex=Math.round((1-v.z)*1e5)}
     rd.render(sc,cam)};
   const ask=()=>{raf=raf||requestAnimationFrame(paint)};
   const ray=new T.Raycaster(),solidM=[];sc.traverse(o=>{if(o.isMesh&&o.material.type!=='ShadowMaterial')solidM.push(o)});
-  E.hit=(x,y)=>{const b=rd.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((x-b.left)/b.width*2-1,1-(y-b.top)/b.height*2),cam);return ray.intersectObjects(solidM.filter(o=>o.visible),false)[0]?.object.userData.i};
+  E.hit=(x,y)=>{const b=rd.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((x-b.left)/b.width*2-1,1-(y-b.top)/b.height*2),cam);return ray.intersectObjects(solidM.filter(o=>o.visible||o.userData.hep),false)[0]?.object.userData.i};
   rd.shadowMap.needsUpdate=true;rd.domElement.addEventListener('webglcontextrestored',()=>{rd.shadowMap.needsUpdate=true;ask()});
-  stage.prepend(rd.domElement);const sizeEv=new ResizeObserver(ask);sizeEv.observe(stage);E.pos=i=>{const [a0,b0,a1,b1]=shutters[i];return[X((a0+a1)/2),Z((b0+b1)/2)]};E.at=E.pos(E.sel);E.draw=ask;ask();
+  stage.prepend(rd.domElement);const sizeEv=new ResizeObserver(ask);sizeEv.observe(stage);E.pos=i=>{const [a0,b0,a1,b1]=shutters[i];return[X((a0+a1)/2),Z((b0+b1)/2)]};E.at=E.pos(E.sel);E.draw=ask;E.golge=()=>{rd.shadowMap.needsUpdate=true;ask()};ask();
 }
 function pickEv(){
-  const i=E.sel,n=E.map[i]||0,id='ev'+i,k=keys(names.ev[i],id,false);
-  $('pickev').innerHTML=`<h3>${esc(names.ev[i])}</h3><small class="note">${n?(last[id]||'Henüz komut yok'):'Önce kumandadaki kanalını seç'}</small><label for="chanev">Kumanda kanalı<select id="chanev"><option value="">Seçilmedi</option>${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(c=>`<option value="${c}" ${c===n?'selected':''}>${c}</option>`).join('')}</select></label><div class="keys">${n?k:k.replace(/<button/g,'<button disabled')}</div>`;
-  E.draw?.();
+  const i=E.sel,id='ev'+i;$('pickev').innerHTML=`<h3>${esc(names.ev[i])}</h3><p id="konev" style="margin:2px 0 0;font-weight:600"></p><small class="note">${last[id]||'Bu telefondan komut verilmedi'}</small><div class="keys" style="margin-top:10px">${keys(names.ev[i],id,false)}</div>`;
+  E.draw?.();konYaz();mYaz();
 }
-document.addEventListener('change',e=>{
-  if(e.target.id!=='chanev')return;
-  const n=+e.target.value,m=E.map;for(const k in m)if(m[k]===n)delete m[k];if(n)m[E.sel]=n;else delete m[E.sel];
-  try{localStorage.setItem('ev-panjur',JSON.stringify(m))}catch{}
-  pickEv();draw('ev');$('chanev').focus();
-});
 let spin=0;
 const chooseEv=(i,go=false)=>{E.sel=i;pickEv();if(!E.pos)return;const [,,,,nx,nz]=shutters[i],vis=-Math.sin(E.yaw)*nx+Math.cos(E.yaw)*nz;
   const y0=E.yaw,z0=E.z,z1=E.near?1:0,o0=E.o,o1=E.open?1:0,t0tilt=E.tilt,reset=z0!==z1||o0!==o1,t1tilt=reset?0:E.tilt,m0=E.mag,m1=reset?1:m0,to=E.pos(i),from=z0?E.at||to:to,want=Math.atan2(-nx,nz)+(E.near?.25:.45),turn=E.near||(vis<=.3&&!go&&!E.open),d=turn?Math.atan2(Math.sin(want-y0),Math.cos(want-y0)):0;cancelAnimationFrame(spin);
@@ -771,7 +839,7 @@ let kosu=0,ucus=0;
 const oynat=v=>{cancelAnimationFrame(kosu);$('oynat').textContent=v?'Modeli kapat':'Modeli aç';O.hedef=v;if(sakin()||!O.draw){O.open=v;O.kirli=true;return O.draw?.()}
   const a=O.open,sure=7000*Math.abs(v-a),t0=performance.now();O.moving=true;const adimla=t=>{const k=sure?Math.min(1,Math.max(0,(t-t0)/sure)):1,e=(k<.12?k*k/.24:k>.88?.88-(1-k)**2/.24:k-.06)/.88;O.open=a+(v-a)*e;O.draw();if(!$('ev').hidden)E.draw?.();if(k<1)kosu=requestAnimationFrame(adimla);else{O.open=v;O.moving=false;O.kirli=true;O.draw()}};kosu=requestAnimationFrame(adimla)};
 const bak=h=>{cancelAnimationFrame(ucus);const a={yaw:O.yaw,el:O.el,mag:O.mag,near:O.near},koy=k=>{for(const q in h)O[q]=a[q]+(h[q]-a[q])*k;O.draw?.()};if(sakin())return koy(1);const t0=performance.now(),f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/700));koy(1-(1-k)**3);if(k<1)ucus=requestAnimationFrame(f)};ucus=requestAnimationFrame(f)};
-$('oynat').onclick=()=>oynat(O.hedef?0:1);
+$('oynat').onclick=()=>duzelt('oto0',['oto0'],hedef.oto[0]?'yukarı':'aşağı');
 $('motor').onclick=()=>{const v=$('motor').getAttribute('aria-pressed')!=='true';$('motor').setAttribute('aria-pressed',v);$('motor').textContent=v?'Tüm kapı':'Motoru yakından gör';bak(v?{yaw:.95,el:.34,mag:1,near:1}:ACI)};
 pinch($('stageoto'),()=>O.mag,v=>{O.mag=v;O.draw?.()});
 {let p=null;const st=$('stageoto');
@@ -779,15 +847,15 @@ st.addEventListener('pointerdown',e=>{cancelAnimationFrame(ucus);p=[e.clientX,e.
 st.addEventListener('pointermove',e=>{if(!p)return;O.yaw=p[2]+(e.clientX-p[0])*.008;O.el=Math.max(.03,Math.min(1.2,p[3]+(e.clientY-p[1])*.006));O.draw?.()});
 for(const x of['pointerup','pointercancel'])st.addEventListener(x,()=>p=null)}
 const go3=()=>{try{build3()}catch(e){console.warn('3D açılamadı',e);real=null;$('scene').style.visibility='';view()}
-  try{buildEv()}catch(e){console.warn('Ev modeli açılamadı',e);$('stageev').hidden=true;$('listev').open=true}};
+  try{buildEv()}catch(e){console.warn('Ev modeli açılamadı',e);$('stageev').hidden=true;0}};
 if(window.THREE)go3();
-else{const j=document.createElement('script');j.src='https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js';j.onload=go3;j.onerror=()=>{$('stageev').hidden=true;$('listev').open=true};document.head.append(j)}
+else{const j=document.createElement('script');j.src='https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js';j.onload=go3;j.onerror=()=>{$('stageev').hidden=true;0};document.head.append(j)}
 
-for(const [b,g] of[['edit','ev'],['edit2','ver']])$(b).onclick=()=>{editing[g]=!editing[g];$(b).textContent=editing[g]?'Bitti':'Adları düzenle';$(b).setAttribute('aria-pressed',editing[g]);draw(g);pick();pickEv()};
+document.addEventListener('change',e=>{if(e.target.dataset?.g&&e.target.id.startsWith('ad-')){draw(e.target.dataset.g);model();pickEv()}});
 document.addEventListener('input',e=>{const d=e.target.dataset;if(!d.g)return;names[d.g][+d.i]=e.target.value.trim()||start[d.g][+d.i];try{localStorage.setItem('ev-adlar2',JSON.stringify(names))}catch{}});
 document.addEventListener('touchstart',()=>{},{passive:true});
-const tabs=['ev','ver','oto'];
-tabs.forEach(t=>$('t-'+t).onclick=()=>{stop();if(t==='oto'&&!O.draw&&window.THREE)try{buildOto()}catch(e){console.warn(e);$('stageoto').hidden=true}if(t==='ver'&&$('ver').hidden){[yaw,pitch,mag]=ilkAci;view()}tabs.forEach(x=>{$(x).hidden=x!==t;$('t-'+x).setAttribute('aria-selected',x===t)});scrollTo(0,0)});
+const tabs=['ev','ver','oto','aya'];
+tabs.forEach(t=>$('t-'+t).onclick=()=>{stop();if(t==='oto'&&!O.draw&&window.THREE)try{buildOto()}catch(e){console.warn(e);$('stageoto').hidden=true}if(t==='ver'&&$('ver').hidden){[yaw,pitch,mag]=ilkAci;view()}tabs.forEach(x=>{$(x).hidden=x!==t;$('t-'+x).setAttribute('aria-selected',x===t)});scrollTo(0,0);ayYaz();ciz()});
 }
 </script>
 </body>
