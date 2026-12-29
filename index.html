@@ -262,11 +262,11 @@ const RFHATA={yok:'Cevap gelmedi. Bağlantıyı kontrol edip tekrar dene.',mesgu
 const rfGonder=(id,c,at)=>{const y=id+'-'+HARF[c],ad=grupAd(id);
   if(!bagli||!esp)return say('ESP32 çevrimdışı, komut gönderilmedi');
   if(!rfVar)return say('Karttaki kod henüz panjurları desteklemiyor');
-  const cam=id.startsWith('ver'),esli=TG.ver.filter(i=>kod[i+'-p']);
+  const cam=id.startsWith('ver'),esli=TG.ver.filter(i=>kod[i+'-p']),tum=id==='all',pan=TG.ev.filter(i=>kod[i+'-'+HARF[c]]),eksik=tum?TG.ev.filter(i=>!pan.includes(i)):[];
   if(cam&&(id==='verall'?!esli.length:!kod[id+'-p']))return say(ad+': önce Ayarlar\'dan eşleştir');
-  if(!cam&&!kod[y])return say(ad+', '+c+': önce Ayarlar\'dan kumandayı tanıt');
-  const yaz=t=>{const ids=id==='all'?names.ev.map((_,i)=>'ev'+i):id==='verall'?esli:id==='zipall'?names.zip.map((_,i)=>'zip'+i):[id];ids.forEach(x=>{last[x]=t});if(!konumVar||c!=='dur'){oynat3(ids,c);mYaz()}/^(ver|zip)/.test(id)?(pick(),konYaz()):pickEv()};
-  rfYolla('gonder',y,6000,s=>{if(s==='tamam'){yaz(c+(sahte?' (deneme), ':', ')+at);say(ad+': '+c+(sahte?'. Deneme sinyali, hiçbir şey hareket etmez':' sinyali gönderildi'))}else say(RFHATA[s]||'Bilinmeyen cevap')})};
+  if(!cam&&(tum?!pan.length:!kod[y]))return say(ad+', '+c+': önce Ayarlar\'dan kumandayı tanıt');
+  const yaz=t=>{const ids=tum?pan:id==='verall'?esli:id==='zipall'?names.zip.map((_,i)=>'zip'+i):[id];ids.forEach(x=>{last[x]=t});if(!konumVar||c!=='dur'){oynat3(ids,c);mYaz()}/^(ver|zip)/.test(id)?(pick(),konYaz()):pickEv()};
+  rfYolla('gonder',y,6000,s=>{if(s==='tamam'){yaz(c+(sahte?' (deneme), ':', ')+at);say(ad+': '+c+(sahte?'. Deneme sinyali, hiçbir şey hareket etmez':' sinyali gönderildi')+(eksik.length?'. Tanıtılmayan: '+eksik.map(grupAd).join(', '):''))}else say(RFHATA[s]||'Bilinmeyen cevap')})};
 let kartB=null;
 const ayYaz=()=>{if($('aya').hidden)return;const ok=bagli&&esp;for(const [g,t] of[['ev','düğme tanıtıldı'],['ver','cam eşleşti'],['zip','düğme tanıtıldı']]){const l=sira(g);$('sy-'+g).textContent=`${l.filter(y=>kod[y]).length} / ${l.length} ${t}`+(sahte?' (deneme)':'')}
   for(const [g] of GR){$('sn-'+g).textContent=sureS[g]+' sn'}document.querySelectorAll('[data-sn]').forEach(b=>b.disabled=!ok||!konumVar);
@@ -277,7 +277,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sn]');if(!
 $('wifiac').onclick=()=>{$('wifinot').textContent='';$('wifibas').disabled=!bagli||!esp;$('wifi').showModal()};$('wifikapat').onclick=()=>$('wifi').close();
 $('wifibas').onclick=()=>{$('wifibas').disabled=true;$('wifinot').textContent='Gönderiliyor…';rfYolla('wifi','ac',6000,c=>{$('wifinot').textContent=c==='tamam'?'Kurulum açıldı. Şimdi 2. adıma geç.':RFHATA[c]||'Bilinmeyen cevap';if(c!=='tamam')$('wifibas').disabled=!bagli||!esp})};
 const tUyari=()=>{const t=!bagli||!esp?'ESP32 çevrimdışı. Tanıtmak için kart bağlı olmalı.':!rfVar?'Karttaki kod henüz kumanda tanıtmayı desteklemiyor.':sahte?'Deneme modu: sinyaller sahte, hiçbir şey hareket etmez.':'';$('tuyari').textContent=t;$('tuyari').hidden=!t};
-const TG={ev:['ev0','ev1','ev2','ev3','ev4','ev5','all'],ver:['ver0','ver1','ver2','ver3','ver4','ver5','ver6'],zip:['zip0','zip1','zip2','zip3','zip4','zip5','zip6','zipall']};let tGrup='ev';
+const TG={ev:['ev0','ev1','ev2','ev3','ev4','ev5'],ver:['ver0','ver1','ver2','ver3','ver4','ver5','ver6'],zip:['zip0','zip1','zip2','zip3','zip4','zip5','zip6','zipall']};let tGrup='ev';
 const hazir=(g,i)=>g==='ver'?!!kod['ver'+i+'-p']:['y','d','a'].every(h=>kod[g+i+'-'+h]);
 const sira=(g=tGrup)=>g==='ver'?TG.ver.map(i=>i+'-p'):TG[g].flatMap(i=>['y','d','a'].map(h=>i+'-'+h));
 const tCiz=()=>{T=null;ayYaz();clearInterval(tSaat);$('tadim').hidden=true;$('tliste').hidden=false;$('tanith').textContent={ev:'Panjur kumandası',ver:'Cam eşleştirme',zip:'Zip kumandası'}[tGrup];const l=sira();$('tsayi').textContent=tGrup==='ver'?`Kutu, camlara ikinci bir kumanda olarak tanıtılır. Şimdiki kumandan çalışmaya devam eder. ${l.filter(y=>kod[y]).length} / ${l.length} cam eşleşti.`:`${tGrup==='ev'?'Ev panjurlarının':'Zip perdelerin (Mosel DC313)'} kumandası. Tanıtmak istediğin düğmeye dokun. ${l.filter(y=>kod[y]).length} / ${l.length} tanıtıldı.`;
