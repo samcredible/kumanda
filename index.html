@@ -166,6 +166,7 @@ summary{min-height:48px;padding-block:12px;font-weight:600;cursor:pointer}
 <div class="kart"><h3>Veranda camları</h3><p class="note" id="sy-ver"></p><button class="tanitac" type="button" data-g="ver">Camları eşleştir</button><div class="sr"><span>Tam açılma / kapanma süresi</span><button type="button" data-sg="ver" data-sn="-1" aria-label="Süreyi azalt">−</button><output id="sn-ver"></output><button type="button" data-sg="ver" data-sn="1" aria-label="Süreyi artır">+</button></div><details><summary>Adlar ve konumlar</summary><div id="verlist"></div></details></div>
 <div class="kart"><h3>Zip perdeler</h3><p class="note" id="sy-zip"></p><button class="tanitac" type="button" data-g="zip">Kumandayı tanıt</button><div class="sr"><span>Tam açılma / kapanma süresi</span><button type="button" data-sg="zip" data-sn="-1" aria-label="Süreyi azalt">−</button><output id="sn-zip"></output><button type="button" data-sg="zip" data-sn="1" aria-label="Süreyi artır">+</button></div><details><summary>Adlar ve konumlar</summary><div id="ziplist"></div></details></div>
 <div class="kart"><h3>Otopark kapısı</h3><p class="note" id="sy-oto"></p><button id="ayarac" type="button" disabled>Basış süreleri</button><div class="sr"><span>Tam açılma / kapanma süresi</span><button type="button" data-sg="oto" data-sn="-1" aria-label="Süreyi azalt">−</button><output id="sn-oto"></output><button type="button" data-sg="oto" data-sn="1" aria-label="Süreyi artır">+</button></div></div>
+<div class="kart" id="sdinle"><h3>Kumanda dinle</h3><p class="note" id="dnot" role="status">Kutunun kumandanı duyup duymadığını gösterir. Kumandaya basınca cam ya da panjur gerçekten hareket eder.</p><button type="button" data-dn="c">Cam kumandasını dinle</button><button type="button" data-dn="p" style="margin-top:8px">Panjur / zip kumandasını dinle</button><ol id="dlis" style="margin:10px 0 0;padding-left:22px;overflow-wrap:anywhere"></ol><button type="button" id="dkop" style="margin-top:8px" hidden>Sonuçları kopyala</button></div>
 <div class="kart"><h3>Wi-Fi</h3><p class="note" id="sy-wifi"></p><button id="wifiac" type="button">Wi-Fi ağını değiştir</button></div>
 <div class="kart"><h3>Sunucu</h3><p class="note" id="sy-net"></p><button id="girisac" type="button">Bağlantı bilgileri</button></div>
 </section>
@@ -252,13 +253,14 @@ let bagli=false,esp=false,bekleyen=null,cevapSure=0,sureler=null,taslak=[],gonde
 const durumYaz=()=>{const ok=bagli&&esp;$('net').classList.toggle('off',!ok);$('net').querySelector('span').textContent=!mq?'Giriş gerekli':!bagli?'Bağlanıyor':esp?'Çevrimiçi':'Çevrimdışı';$('ayarac').disabled=!ok||!sureler;if($('tanit').open)tUyari();ayYaz();for(const x of['gate','yaya']){$(x).disabled=!ok;if(!ok&&$(x).classList.contains('on'))stop()}};
 // panjur ve cam kumandasi (RF)
 const RF='ev/rf/',HARF={yukarı:'y',dur:'d',aşağı:'a'},KELIME={y:'yukarı',d:'dur',a:'aşağı'};
-let kod={},rfVar=false,sahte=false,rfBekle={},T=null,tSaat=0;
+let kod={},rfVar=false,sahte=false,camTur=true,rfBekle={},T=null,tSaat=0;
+const sh=()=>sahte;
 const grupAd=id=>id==='all'?'Tüm panjurlar':id==='verall'?'Tüm camlar':id==='zipall'?'Tüm perdeler':id.startsWith('zip')?names.zip[+id.slice(3)]:id.startsWith('ver')?names.ver[+id.slice(3)]:names.ev[+id.slice(2)];
 const yuvaAd=y=>{const [id,h]=y.split('-');return h==='p'?grupAd(id):grupAd(id)+' · '+KELIME[h]};
-const rfListe=m=>{const p=m.split(';');sahte=p[0]==='sahte';rfVar=true;kod={};for(const x of(p[1]||'').split(',').filter(Boolean)){const [y,mhz]=x.split(':');kod[y]=mhz}model();E.draw?.();ayYaz();if($('tanit').open){tUyari();if(!T)tCiz();else if(T.asama==='bos'&&!T.yuva.endsWith('-p'))tAdim(T.yuva)}};
+const rfListe=m=>{const p=m.split(';');sahte=p[0]==='sahte';camTur=!p[0].endsWith('?');rfVar=true;kod={};for(const x of(p[1]||'').split(',').filter(Boolean)){const [y,mhz]=x.split(':');kod[y]=mhz}model();E.draw?.();ayYaz();if($('tanit').open){tUyari();if(!T)tCiz();else if(T.asama==='bos'&&!T.yuva.endsWith('-p'))tAdim(T.yuva)}};
 const rfYolla=(is,yuva,sure,cevap)=>{const id=[...crypto.getRandomValues(new Uint8Array(4))].map(x=>x.toString(16).padStart(2,'0')).join('');rfBekle[id]={cevap,z:setTimeout(()=>{delete rfBekle[id];cevap('yok',[])},sure)};mq.publish(RF+'komut',[id,Date.now(),is,yuva].join(),{qos:0,retain:false});return id};
 const rfCevap=m=>{const [id,c,...ek]=m.split(','),b=rfBekle[id];if(!b)return;clearTimeout(b.z);if(c==='dinliyor'||c==='alindi')b.z=setTimeout(()=>{delete rfBekle[id];b.cevap('yok',[])},25000);else delete rfBekle[id];b.cevap(c,ek)};
-const RFHATA={yok:'Cevap gelmedi. Bağlantıyı kontrol edip tekrar dene.',mesgul:'Başka bir telefon şu anda kumanda tanıtıyor.',bos:'Bu düğme tanıtılmamış.',eski:ANLAM.eski,'saat-yok':ANLAM['saat-yok'],bilinmeyen:ANLAM.bilinmeyen};
+const RFHATA={cozulmedi:'Sinyal geldi ama kodu çözülemedi. Ayarlar\'daki Kumanda dinle bölümünden dinletip çıkan yazıyı kopyala.','cam-kumandasi':'Bu, cam kumandasının sinyali. Camlar tanıtılmaz, eşleştirilir.','dinle-once':'Önce cam kumandasını dinlet: Ayarlar, Kumanda dinle.','anten-yok':'Anten modülü cevap vermiyor. CC1101 kablolarını kontrol et.',yok:'Cevap gelmedi. Bağlantıyı kontrol edip tekrar dene.',mesgul:'Başka bir telefon şu anda kumanda tanıtıyor.',bos:'Bu düğme tanıtılmamış.',eski:ANLAM.eski,'saat-yok':ANLAM['saat-yok'],bilinmeyen:ANLAM.bilinmeyen};
 const rfGonder=(id,c,at)=>{const y=id+'-'+HARF[c],ad=grupAd(id);
   if(!bagli||!esp)return say('ESP32 çevrimdışı, komut gönderilmedi');
   if(!rfVar)return say('Karttaki kod henüz panjurları desteklemiyor');
@@ -266,9 +268,15 @@ const rfGonder=(id,c,at)=>{const y=id+'-'+HARF[c],ad=grupAd(id);
   if(cam&&(id==='verall'?!esli.length:!kod[id+'-p']))return say(ad+': önce Ayarlar\'dan eşleştir');
   if(!cam&&(tum?!pan.length:!kod[y]))return say(ad+', '+c+': önce Ayarlar\'dan kumandayı tanıt');
   const yaz=t=>{const ids=tum?pan:id==='verall'?esli:id==='zipall'?names.zip.map((_,i)=>'zip'+i):[id];ids.forEach(x=>{last[x]=t});if(!konumVar||c!=='dur'){oynat3(ids,c);mYaz()}/^(ver|zip)/.test(id)?(pick(),konYaz()):pickEv()};
-  rfYolla('gonder',y,6000,s=>{if(s==='tamam'){yaz(c+(sahte?' (deneme), ':', ')+at);say(ad+': '+c+(sahte?'. Deneme sinyali, hiçbir şey hareket etmez':' sinyali gönderildi')+(eksik.length?'. Tanıtılmayan: '+eksik.map(grupAd).join(', '):''))}else say(RFHATA[s]||'Bilinmeyen cevap')})};
+  rfYolla('gonder',y,6000,s=>{if(s==='tamam'){yaz(c+(sh(id)?' (deneme), ':', ')+at);say(ad+': '+c+(sh(id)?'. Deneme sinyali, hiçbir şey hareket etmez':' sinyali gönderildi')+(eksik.length?'. Tanıtılmayan: '+eksik.map(grupAd).join(', '):''))}else say(RFHATA[s]||'Bilinmeyen cevap')})};
+let sesler=[],dnZ=0;
+const dinlet=f=>{if(!bagli||!esp)return say('ESP32 çevrimdışı');clearTimeout(dnZ);$('dnot').textContent='Hazırlanıyor…';rfYolla('dinle','ses-'+f,6000,c=>{if(c!=='tamam')return $('dnot').textContent=c==='bilinmeyen'?'Karttaki kod eski, Adım 13 gerekli.':RFHATA[c]||'Bilinmeyen cevap';
+  $('dnot').textContent=f==='c'?'Dinliyor. Kumandada tek bir camı seç; yukarı, dur ve aşağı düğmelerine 3 saniye arayla birer kez bas. PROG düğmesine basma.':'Dinliyor. Aynı düğmeye 3 saniye arayla üç kez bas.';dnZ=setTimeout(()=>$('dnot').textContent='Dinleme bitti (60 saniye).',60000)})};
+const sesGeldi=m=>{const p=m.split(';');sesler.push(m);if(sesler.length>30)sesler.shift();const li=document.createElement('li');li.textContent=p[3]==='sabit'?`Kod: ${p[4]} (${p[2]} dBm)`:p[3]==='cam'?`Cam kumandası: ${p[4]} (${p[2]} dBm)`:`Çözülemedi, ${p[4]} (${p[2]} dBm)`;$('dlis').append(li);while($('dlis').children.length>30)$('dlis').firstChild.remove();$('dkop').hidden=false};
+document.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>dinlet(b.dataset.dn));
+$('dkop').onclick=async()=>{try{await navigator.clipboard.writeText(sesler.join('\n'));say('Kopyalandı')}catch{say('Kopyalanamadı, yazıyı elle seç')}};
 let kartB=null;
-const ayYaz=()=>{if($('aya').hidden)return;const ok=bagli&&esp;for(const [g,t] of[['ev','düğme tanıtıldı'],['ver','cam eşleşti'],['zip','düğme tanıtıldı']]){const l=sira(g);$('sy-'+g).textContent=`${l.filter(y=>kod[y]).length} / ${l.length} ${t}`+(sahte?' (deneme)':'')}
+const ayYaz=()=>{if($('aya').hidden)return;const ok=bagli&&esp;for(const [g,t] of[['ev','düğme tanıtıldı'],['ver','cam eşleşti'],['zip','düğme tanıtıldı']]){const l=sira(g);$('sy-'+g).textContent=`${l.filter(y=>kod[y]).length} / ${l.length} ${t}`+(sh(g)?' (deneme)':'')}
   for(const [g] of GR){$('sn-'+g).textContent=sureS[g]+' sn'}document.querySelectorAll('[data-sn]').forEach(b=>b.disabled=!ok||!konumVar);
   const f=v=>(v/1000).toFixed(1).replace('.',',')+' sn';$('sy-oto').textContent=sureler?`Aç / Dur ${f(sureler[0])}, yaya ${f(sureler[1])}, iki basış arası ${f(sureler[2])}`:'Kart bağlanınca görünür';
   $('sy-wifi').textContent=!ok?'Kart çevrimdışı':kartB?`${kartB.a}, sinyal ${kartB.g>-60?'güçlü':kartB.g>-75?'orta':'zayıf'}`:'Karttaki kod ağ bilgisini göndermiyor';
@@ -276,7 +284,7 @@ const ayYaz=()=>{if($('aya').hidden)return;const ok=bagli&&esp;for(const [g,t] o
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sn]');if(!b||b.disabled)return;const g=b.dataset.sg,v=sureS[g]+ +b.dataset.sn;if(v<3||v>90)return;sureS[g]=v;ayYaz();clearTimeout(b.z);clearTimeout(sureZ);sureZ=setTimeout(()=>rfYolla('sure',g+'-'+v,6000,c=>{if(c!=='tamam')say(RFHATA[c]||'Süre kaydedilemedi')}),500)});let sureZ=0;
 $('wifiac').onclick=()=>{$('wifinot').textContent='';$('wifibas').disabled=!bagli||!esp;$('wifi').showModal()};$('wifikapat').onclick=()=>$('wifi').close();
 $('wifibas').onclick=()=>{$('wifibas').disabled=true;$('wifinot').textContent='Gönderiliyor…';rfYolla('wifi','ac',6000,c=>{$('wifinot').textContent=c==='tamam'?'Kurulum açıldı. Şimdi 2. adıma geç.':RFHATA[c]||'Bilinmeyen cevap';if(c!=='tamam')$('wifibas').disabled=!bagli||!esp})};
-const tUyari=()=>{const t=!bagli||!esp?'ESP32 çevrimdışı. Tanıtmak için kart bağlı olmalı.':!rfVar?'Karttaki kod henüz kumanda tanıtmayı desteklemiyor.':sahte?'Deneme modu: sinyaller sahte, hiçbir şey hareket etmez.':'';$('tuyari').textContent=t;$('tuyari').hidden=!t};
+const tUyari=()=>{const t=!bagli||!esp?'ESP32 çevrimdışı. Tanıtmak için kart bağlı olmalı.':!rfVar?'Karttaki kod henüz kumanda tanıtmayı desteklemiyor.':sh(T?T.yuva:tGrup)?'Deneme modu: sinyaller sahte, hiçbir şey hareket etmez.':'';$('tuyari').textContent=t;$('tuyari').hidden=!t};
 const TG={ev:['ev0','ev1','ev2','ev3','ev4','ev5'],ver:['ver0','ver1','ver2','ver3','ver4','ver5','ver6'],zip:['zip0','zip1','zip2','zip3','zip4','zip5','zip6','zipall']};let tGrup='ev';
 const hazir=(g,i)=>g==='ver'?!!kod['ver'+i+'-p']:['y','d','a'].every(h=>kod[g+i+'-'+h]);
 const sira=(g=tGrup)=>g==='ver'?TG.ver.map(i=>i+'-p'):TG[g].flatMap(i=>['y','d','a'].map(h=>i+'-'+h));
@@ -287,7 +295,7 @@ const tYaz=(not,dugme,sn)=>{clearInterval(tSaat);$('tnot').textContent=not;$('tc
 const tMhz=x=>x.replace('.',',')+' MHz';
 const LIS=['liste','Listeye dön'];
 const UC=[['cy','Yukarı','ana'],['cd','Dur','ana'],['ca','Aşağı','ana']];
-const tCam=()=>kod[T.yuva]?tYaz('Bu cam kutuyla eşleşti.',[...UC,['es','Yeniden eşleştir'],['sil','Eşleşmeyi listeden çıkar','sil'],LIS]):tYaz('1. Camların üstünde el ya da eşya olmasın.\n2. Kumandanda yalnızca bu camın kanalını seç, "hepsi" kanalı olmasın.\n3. PROG düğmesini cam kısa bir hareket yapana kadar basılı tut.\n4. Hemen ardından Eşleştir düğmesine bas.',[['es','Eşleştir','ana'],LIS]);
+const tCam=()=>!camTur?tYaz('Önce kutunun cam kumandanı bir kez duyması gerekiyor. Dinletirken cam hareket eder.',[['dinle','Cam kumandasını dinlet','ana'],LIS]):kod[T.yuva]?tYaz('Bu cam kutuyla eşleşti.',[...UC,['es','Yeniden eşleştir'],['sil','Eşleşmeyi listeden çıkar','sil'],LIS]):tYaz('1. Camların üstünde el ya da eşya olmasın.\n2. Kumandanda yalnızca bu camın kanalını seç, "hepsi" kanalı olmasın.\n3. PROG düğmesini cam kısa bir hareket yapana kadar basılı tut.\n4. Hemen ardından Eşleştir düğmesine bas.',[['es','Eşleştir','ana'],LIS]);
 const tAdim=y=>{T={yuva:y,asama:'bos'};$('tliste').hidden=true;$('tadim').hidden=false;$('tad').textContent=yuvaAd(y);$('tanit').scrollTop=0;tUyari();if(y.endsWith('-p'))return tCam();
   kod[y]?tYaz(`Tanıtıldı, ${tMhz(kod[y])}.`,[['dene2','Dene','ana'],['tanit','Yeniden tanıt'],['sil','Tanıtmayı sil','sil'],LIS]):tYaz('Kumandayı eline al, kutunun yakınında dur. Tanıt düğmesine bastıktan sonra kumandanın bu düğmesine basacaksın.',[['tanit','Tanıt','ana'],LIS])};
 const tHata=c=>{if(T)T.asama='bos';tYaz(RFHATA[c]||'Bilinmeyen cevap',[['tanit','Tekrar dene','ana'],LIS])};
@@ -295,8 +303,9 @@ const tHazir=t=>tYaz(t,[['dene','Dene','ana'],['kaydet','Kaydet'],['tanit','Baş
 const tIptal=()=>{if(T&&!T.yuva.endsWith('-p')&&T.asama!=='bos'&&bagli)rfYolla('iptal',T.yuva,4000,()=>{});if(T)T.asama='bos'};
 const tEs=n=>tYaz(n,[...UC,['kaydet','Kaydet'],['esbas','Baştan başla'],LIS]);
 const tCamHata=c=>tYaz(RFHATA[c]||'Bilinmeyen cevap',[['esbas','Baştan başla','ana'],LIS]);
-const tCamGonder=h=>{const t=T;$('tnot').textContent='Gönderiliyor…';rfYolla('dene',t.yuva.replace('-p','-'+h),6000,c=>{if(T===t)$('tnot').textContent=c==='tamam'?KELIME[h][0].toLocaleUpperCase('tr')+KELIME[h].slice(1)+(sahte?': deneme sinyali gönderildi, cam hareket etmez.':' sinyali gönderildi.'):RFHATA[c]||'Bilinmeyen cevap'})};
+const tCamGonder=h=>{const t=T;$('tnot').textContent='Gönderiliyor…';rfYolla('dene',t.yuva.replace('-p','-'+h),6000,c=>{if(T===t)$('tnot').textContent=c==='tamam'?KELIME[h][0].toLocaleUpperCase('tr')+KELIME[h].slice(1)+(sh(t.yuva)?': deneme sinyali gönderildi, cam hareket etmez.':' sinyali gönderildi.'):RFHATA[c]||'Bilinmeyen cevap'})};
 const TIS={
+  dinle(){$('tanit').close();$('sdinle').scrollIntoView({block:'start'});dinlet('c')},
   esbas(){delete kod[T.yuva];tCam()},
   liste(){tIptal();tCiz()},
   tanit(){const t=T;t.asama='dinle';tYaz('ESP32 hazırlanıyor…',[LIS]);rfYolla('tanit',t.yuva,6000,(c,ek)=>{if(T!==t||t.asama==='bos')return;
@@ -306,15 +315,15 @@ const TIS={
     else if(c==='farkli'){t.asama='bos';tYaz('İki basışta farklı kod geldi. Yanlış düğmeye basmış olabilirsin, bir kez daha dene. Hep farklı çıkıyorsa kumanda değişken kod kullanıyordur ve bu yöntemle çalışmaz.',[['tanit','Tekrar dene','ana'],LIS])}
     else if(c==='sure-doldu'){t.asama='bos';tYaz('Sinyal gelmedi. Kumandayı kutuya yaklaştır ve pilini kontrol et.',[['tanit','Tekrar dene','ana'],LIS])}
     else if(c!=='iptal')tHata(c)})},
-  dene(){const t=T;tYaz('Gönderiliyor…',[LIS]);rfYolla('dene',t.yuva,6000,c=>{if(T===t)c==='tamam'?tHazir(sahte?'Deneme sinyali gönderildi. Gerçek kartta burada panjur hareket edecek.':'Sinyal gönderildi. Doğru yer hareket ettiyse kaydet, etmediyse baştan tanıt.'):tHata(c)})},
-  dene2(){const t=T;rfYolla('gonder',t.yuva,6000,c=>{if(T===t)$('tnot').textContent=c==='tamam'?(sahte?'Deneme sinyali gönderildi.':'Sinyal gönderildi.'):RFHATA[c]||'Bilinmeyen cevap'})},
+  dene(){const t=T;tYaz('Gönderiliyor…',[LIS]);rfYolla('dene',t.yuva,6000,c=>{if(T===t)c==='tamam'?tHazir(sh(t.yuva)?'Deneme sinyali gönderildi. Gerçek kartta burada panjur hareket edecek.':'Sinyal gönderildi. Doğru yer hareket ettiyse kaydet, etmediyse baştan tanıt.'):tHata(c)})},
+  dene2(){const t=T;rfYolla('gonder',t.yuva,6000,c=>{if(T===t)$('tnot').textContent=c==='tamam'?(sh(t.yuva)?'Deneme sinyali gönderildi.':'Sinyal gönderildi.'):RFHATA[c]||'Bilinmeyen cevap'})},
   kaydet(){const t=T;tYaz('Kaydediliyor…',[LIS]);rfYolla('kaydet',t.yuva,6000,(c,ek)=>{if(T!==t)return;if(c!=='kaydedildi')return tHata(c);t.asama='bitti';kod[t.yuva]=ek[0];const l=sira(),n=l.indexOf(t.yuva),yeni=[...l.slice(n+1),...l.slice(0,n)].find(y=>!kod[y]);
     tYaz('Kaydedildi, '+tMhz(ek[0])+'.',[...(yeni?[['sonraki','Sıradaki: '+esc(yuvaAd(yeni)),'ana']]:[]),LIS]);t.yeni=yeni})},
   sonraki(){tAdim(T.yeni)},
   sil(){const t=T;tYaz(t.yuva.endsWith('-p')?yuvaAd(t.yuva)+' listeden çıkarılsın mı? Bu cam uygulamadan çalışmaz. Kumandan etkilenmez.':yuvaAd(t.yuva)+' tanıtması silinsin mi? Bu düğme yeniden tanıtılana kadar çalışmaz.',[['silevet','Sil','sil'],['vazgec','Vazgeç']])},
   vazgec(){tAdim(T.yuva)},
   es(){const t=T;if(kod[t.yuva])return tYaz('Cam bu kutuyu zaten tanıyorsa eşleştirme sinyali tanımayı siler. Yalnızca cam komutlara cevap vermiyorsa devam et.',[['esevet','Yine de eşleştir'],['vazgec','Vazgeç']]);TIS.esevet()},
-  esevet(){const t=T;tYaz('Eşleştirme sinyali gönderiliyor…',[LIS]);rfYolla('es',t.yuva,6000,c=>{if(T!==t)return;if(c!=='tamam')return tCamHata(c);tEs(sahte?'Deneme sinyali gönderildi. Gerçek kartta burada cam kısa bir hareket yapacak.':'Sinyal gönderildi. Cam yine kısa hareket ettiyse aşağıdaki düğmelerle dene. Doğru cam oynuyorsa kaydet.')})},
+  esevet(){const t=T;tYaz('Eşleştirme sinyali gönderiliyor…',[LIS]);rfYolla('es',t.yuva,6000,c=>{if(T!==t)return;if(c!=='tamam')return tCamHata(c);tEs(sh(t.yuva)?'Deneme sinyali gönderildi. Gerçek kartta burada cam kısa bir hareket yapacak.':'Sinyal gönderildi. Cam yine kısa hareket ettiyse aşağıdaki düğmelerle dene. Doğru cam oynuyorsa kaydet.')})},
   cy(){tCamGonder('y')},cd(){tCamGonder('d')},ca(){tCamGonder('a')},
   silevet(){const t=T;rfYolla('sil',t.yuva,6000,c=>{if(T!==t)return;if(c!=='silindi')return tHata(c);delete kod[t.yuva];tAdim(t.yuva)})}};
 $('tanit').addEventListener('click',e=>{const y=e.target.closest('[data-yuva]');if(y)return tAdim(y.dataset.yuva);const b=e.target.closest('[data-is]');if(!b)return;if(!['liste','vazgec','sonraki','sil'].includes(b.dataset.is)&&(!bagli||!esp||!rfVar)){tUyari();return say(bagli&&esp?'Karttaki kod kumanda tanıtmayı desteklemiyor':'ESP32 çevrimdışı')}TIS[b.dataset.is]()});
@@ -327,7 +336,7 @@ try{bilgi=JSON.parse(localStorage.getItem('kumanda'))}catch{}
 const girisAc=t=>{$('gadres').value=bilgi?.adres||$('gadres').value||SUNUCU;$('gsifre').value='';$('girisnot').textContent=t||'';$('girissil').hidden=!bilgi;$('girisgonder').disabled=false;if(!$('giris').open)$('giris').showModal()};
 const baglan=(adres,sifre)=>{
   mq?.end(true);bagli=esp=false;const c=mq=mqtt.connect(window.SUNUCU_TEST||`wss://${adres}:8084/mqtt`,{clientId:'tel-'+Math.random().toString(16).slice(2,10),username:'telefon',password:sifre,reconnectPeriod:3000,connectTimeout:8000,keepalive:20,queueQoSZero:false});
-  c.on('connect',()=>{if(c!==mq)return;bagli=true;c.subscribe([KOK+'cevap',KOK+'durum',KOK+'ayar',RF+'cevap',RF+'liste',RF+'konum',KOK+'bilgi'],{qos:1});
+  c.on('connect',()=>{if(c!==mq)return;bagli=true;c.subscribe([KOK+'cevap',KOK+'durum',KOK+'ayar',RF+'cevap',RF+'liste',RF+'konum',RF+'ses',KOK+'bilgi'],{qos:1});
     if($('giris').open&&$('girisgonder').disabled){bilgi={adres,sifre};try{localStorage.setItem('kumanda',JSON.stringify(bilgi))}catch{}$('giris').close();say('Sunucuya bağlandı')}durumYaz()});
   c.on('close',()=>{if(c!==mq)return;bagli=esp=false;durumYaz()});
   c.on('error',e=>{if(c!==mq||![4,5,134,135].includes(e.code))return;c.end(true);mq=null;bagli=esp=false;durumYaz();girisAc('Şifre kabul edilmedi. Kontrol edip tekrar yaz.')});
@@ -340,7 +349,7 @@ $('girisf').onsubmit=e=>{e.preventDefault();const a=$('gadres').value.trim().toL
   setTimeout(()=>{if(c!==mq||bagli||!$('giris').open)return;c.end(true);mq=null;durumYaz();$('girisgonder').disabled=false;$('girisnot').textContent='Sunucuya ulaşılamadı. İnterneti kontrol et.'},12000)};
 // iPhone arka planda baglantiyi olduruyor: donunce yeniden baglan
 document.addEventListener('visibilitychange',()=>{if(document.hidden)gizli=Date.now();else if(bilgi&&!$('giris').open&&(!bagli||Date.now()-gizli>5000))baglan(bilgi.adres,bilgi.sifre)});
-const gelen=(k,m)=>{m=m.toString();if(k===RF+'liste')return rfListe(m);if(k===RF+'konum')return konumAl(m);if(k===KOK+'bilgi'){const [v,g,...a]=m.split(';');kartB={v,g:+g,a:a.join(';')};return ayYaz()}if(k===RF+'cevap')return rfCevap(m);if(k===KOK+'durum'){esp=m==='cevrimici';return durumYaz()}
+const gelen=(k,m)=>{m=m.toString();if(k===RF+'liste')return rfListe(m);if(k===RF+'konum')return konumAl(m);if(k===RF+'ses')return sesGeldi(m);if(k===KOK+'bilgi'){const [v,g,...a]=m.split(';');kartB={v,g:+g,a:a.join(';')};return ayYaz()}if(k===RF+'cevap')return rfCevap(m);if(k===KOK+'durum'){esp=m==='cevrimici';return durumYaz()}
   if(k===KOK+'ayar'){const v=m.split(',').map(Number);if(v.length===3&&v.every(Number.isFinite)){sureler=v;durumYaz()}return}
   const [id,c]=m.split(',');if(!bekleyen||id!==bekleyen.id)return;clearTimeout(cevapSure);const {at,is}=bekleyen;bekleyen=null;
   if(is==='ayar'){if(c==='kaydedildi'){sureler=[...gonderilen];$('ayar').close();return say('Ayarlar ESP32\'ye kaydedildi')}$('ayarkaydet').disabled=false;$('ayarnot').textContent=ANLAM[c]||'Bilinmeyen cevap';return}
